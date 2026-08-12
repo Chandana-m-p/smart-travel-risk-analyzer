@@ -1,0 +1,306 @@
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={theme:{extend:{"colors":{"tertiary-fixed":"#d3e4fe","secondary-fixed-dim":"#89ceff","background":"#f7f9fb","surface-tint":"#565e74","on-tertiary":"#ffffff","inverse-primary":"#bec6e0","outline":"#76777d","on-primary-fixed":"#131b2e","tertiary-container":"#0b1c30","primary-fixed-dim":"#bec6e0","on-secondary":"#ffffff","on-primary":"#ffffff","error-container":"#ffdad6","surface":"#f7f9fb","tertiary":"#000000","on-primary-fixed-variant":"#3f465c","surface-bright":"#f7f9fb","secondary":"#006591","primary":"#000000","primary-container":"#131b2e","tertiary-fixed-dim":"#b7c8e1","on-background":"#191c1e","on-primary-container":"#7c839b","surface-dim":"#d8dadc","inverse-surface":"#2d3133","on-error":"#ffffff","surface-container-lowest":"#ffffff","surface-container-highest":"#e0e3e5","on-secondary-container":"#004666","on-tertiary-container":"#75859d","on-secondary-fixed":"#001e2f","surface-container":"#eceef0","surface-container-low":"#f2f4f6","secondary-container":"#39b8fd","on-secondary-fixed-variant":"#004c6e","on-surface":"#191c1e","on-tertiary-fixed":"#0b1c30","primary-fixed":"#dae2fd","outline-variant":"#c6c6cd","on-error-container":"#93000a","on-surface-variant":"#45464d","inverse-on-surface":"#eff1f3","secondary-fixed":"#c9e6ff","surface-container-high":"#e6e8ea","on-tertiary-fixed-variant":"#38485d","error":"#ba1a1a","surface-variant":"#e0e3e5"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"stack-lg":"32px","container-max":"1440px","stack-md":"16px","gutter":"24px","margin-mobile":"16px","base":"4px","margin-desktop":"40px","stack-sm":"8px"},"fontFamily":{"headline-md":["Plus Jakarta Sans"],"data-mono":["Inter"],"headline-sm":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"body-md":["Inter"],"label-caps":["Inter"],"body-lg":["Inter"],"headline-display":["Plus Jakarta Sans"],"body-sm":["Inter"],"headline-lg":["Plus Jakarta Sans"]},"fontSize":{"headline-md":["24px",{"lineHeight":"32px","fontWeight":"600"}],"data-mono":["14px",{"lineHeight":"20px","fontWeight":"500"}],"headline-sm":["18px",{"lineHeight":"24px","fontWeight":"600"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","fontWeight":"700"}],"body-md":["16px",{"lineHeight":"24px","fontWeight":"400"}],"label-caps":["12px",{"lineHeight":"16px","letterSpacing":"0.05em","fontWeight":"600"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"headline-display":["48px",{"lineHeight":"56px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-sm":["14px",{"lineHeight":"20px","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.01em","fontWeight":"700"}]}}}}</script><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-background font-body-md text-on-surface"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full px-margin-desktop flex items-center justify-between"><div class="flex items-center gap-stack-md"><img alt="Smart Travel Risk Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCszpGXwm7qipuYZhNfGq3EziMk9GWL0Zvcf_4nmZSjHCBJz6kXHSo42sT4P_QvDRaR2vgVRzzYMjPA-gl6Lj29fWkg_X5DXb7pu_2mAjv5UFMDoXNnefFrJ_y6IBZPYBsGtcQhESR1JaSE8WJBZUCMYDk20TxM-HiJeCiP5KIaZGY6Sf6aVEVRbTRog5skdQXNgRd2JtAtktfDq-ARIbm60UNFzF5Xw6O59osEDmJ82OVsMDyenDozWQ"/><span class="font-headline-sm text-primary uppercase tracking-tight">Smart Travel Risk</span></div><nav class="flex items-center gap-stack-lg" data-active-classes="text-secondary font-bold"><a aria-current="page" class="transition-colors text-secondary font-bold" data-path="home" href="#">Home</a><a class="font-body-sm text-on-surface-variant hover:text-secondary transition-colors" data-path="analyze-trip" href="#">Analyze Trip</a><a class="font-body-sm text-on-surface-variant hover:text-secondary transition-colors" data-path="destinations" href="#">Destinations</a><a class="font-body-sm text-on-surface-variant hover:text-secondary transition-colors" data-path="about" href="#">About</a><a class="px-stack-md py-base bg-secondary text-on-secondary rounded-lg font-body-sm hover:bg-on-secondary-container transition-all" data-path="admin-login" href="#">Admin Login</a></nav></div></header><main class="w-full pt-16 bg-background"><div class="flex flex-col w-full relative overflow-hidden bg-background min-h-[calc(100vh-64px)]">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<div class="absolute top-0 right-0 w-[60vw] h-[60vw] bg-secondary-fixed/30 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+<div class="absolute bottom-0 left-0 w-[40vw] h-[40vw] bg-tertiary-fixed/40 rounded-full blur-[100px] translate-y-1/3 -translate-x-1/4 pointer-events-none"></div>
+<section class="w-full max-w-container-max mx-auto px-margin-desktop py-stack-lg lg:py-[80px] flex flex-col lg:flex-row items-center gap-stack-lg relative z-10">
+<div class="flex flex-col flex-1 w-full gap-stack-md lg:pr-stack-lg">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface shadow-sm border border-outline-variant/30 w-fit mb-4">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+<span class="font-label-caps text-on-surface-variant">Live Global Risk Intelligence</span>
+</div>
+<h1 class="font-headline-display text-on-surface tracking-tight leading-[1.1]">
+                Travel Smarter.<br/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Travel Safer.</span>
+</h1>
+<p class="font-body-lg text-on-surface-variant max-w-xl mt-4">
+                Analyze destination risks before you travel and make informed decisions with a single, intelligent risk assessment covering security, health, and environment.
+            </p>
+<div class="flex flex-wrap items-center gap-stack-md mt-stack-md">
+<button class="px-8 py-4 bg-primary hover:bg-on-primary-fixed text-on-primary font-headline-sm rounded-xl transition-all shadow-md hover:shadow-lg active:scale-[0.98] flex items-center gap-2">
+                    Analyze My Trip
+                    <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+<button class="px-8 py-4 bg-surface hover:bg-surface-container text-primary font-headline-sm rounded-xl transition-all border border-outline-variant/30 shadow-sm active:scale-[0.98]">
+                    Explore Destinations
+                </button>
+</div>
+<div class="flex items-center gap-6 mt-8 pt-6 border-t border-outline-variant/20">
+<div class="flex -space-x-4">
+<img class="w-10 h-10 rounded-full border-2 border-surface object-cover shadow-sm" data-alt="Corporate professional headshot of a travel risk analyst, modern lighting, sharp focus, neutral background, high resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwFj_EfNXCnzagGwPrOQXCJ7QC5QItZVv8KWH0qcvEMVxO0iuuHhMRbyUZCJ9eANfnD_HG03b-bE18JIa0usfmw_hahRlhJjJjJbGYMIOQx5QmXLrLZEGtZEGT88Hl2CYXgO2JjdjA0WNIWT_mWXzG8HOMCzIVonE8Xzwo6Txr9hlzdAoUkoczZznBzcanLm3qFsehvIpL1eNjP9gaZSboTu2vXxrL_RlyF7k47sM6xQD5SIZ3ZcfwbQ"/>
+<img class="w-10 h-10 rounded-full border-2 border-surface object-cover shadow-sm" data-alt="Headshot of a senior security consultant, wearing business attire, confident expression, soft lighting, professional studio setup." src="https://lh3.googleusercontent.com/aida-public/AB6AXuADv4loC_h08zpg1-IFA4s78Kva29LapjpUr2enz1zugQwwT06luoByN-Kv1MmSj6XBkzQ8Pqdz_fvFfHDIWey7B2t5G2xJnhC6A3qO_jIywtwVebRzD_TFBqip-7RShSb4SFyA9M2VdvmYVIPSlbybtzpzssgNKUPBFO3F1VTxbIIFU2CrUFfz__RqHadu4jdPs_N5IWfwNYQLdSYjN_lyrkcUJN2VzZWLY1Sq344KME-HPTL1y1fuQA"/>
+<img class="w-10 h-10 rounded-full border-2 border-surface object-cover shadow-sm" data-alt="Portrait of a female intelligence analyst, modern office background, soft bokeh, sharp and professional styling." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcKB6BKtVe3Jc9bxd8mnybCqdxMj1GKFWZLQAx-cGb9GsMKzJU1y9q8Eof3a4U5lJ9LtYjpIjOJ23B8PIhDAwIrIdaMaHq-BwdmxbZfO5iJtqcbm1eOMGOWKBo1yltnqEdR0MW1unP4RCoZoJ_ye7JFv6VVfklqy3ob1_02Wurw55uawn8wHyjH2Mgc8bLuxOHtUaKEKP1U5ts5_8cNUKZDlBgqw5JqicQ66mpkS2Gm2WNlvARXQ1iJw"/>
+<div class="w-10 h-10 rounded-full border-2 border-surface bg-surface-container-high flex items-center justify-center shadow-sm">
+<span class="font-data-mono text-[10px] text-on-surface-variant">+2k</span>
+</div>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-body-sm text-on-surface-variant">Trusted by enterprise travelers</span>
+</div>
+</div>
+</div>
+<div class="flex-1 w-full relative flex justify-center lg:justify-end mt-stack-lg lg:mt-0">
+<div class="relative w-full max-w-[600px] aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border border-outline-variant/20 group">
+<img alt="Global Risk Visualization Dashboard" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVyJpVgO8AYPe2-UwdGusIrr3kSZiy1NtXcS0WPna3iRqq1SVSBNxiFCo8Fn8kEtDu6yGWEWW29qVTurPSQLXHEvTpwPNUN3wvk2oaAGrup5jAHiyUEY2sCdarh1vi3VUbfHtd6oc9mh7ez9IZ-xjXss-oFcIgOfw70ejO_SbDoh6M-OBatfyoGkq2-9q8BVMjI--oIu_zKOLsk23w22dnjQ7-iVhCXkDEjRp58oEQ9-e_CUMPjFKvWA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-tertiary-container/80 via-transparent to-transparent pointer-events-none"></div>
+<div class="absolute bottom-6 left-6 right-6 flex justify-between items-end">
+<div class="bg-surface/90 backdrop-blur-md px-4 py-2 rounded-lg border border-surface shadow-sm">
+<span class="font-label-caps text-on-surface-variant block mb-1">Global Threat Level</span>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-error animate-pulse"></span>
+<span class="font-headline-sm text-on-surface">Elevated</span>
+</div>
+</div>
+<div class="bg-surface/90 backdrop-blur-md px-4 py-2 rounded-lg border border-surface shadow-sm flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">update</span>
+<div>
+<span class="font-label-caps text-on-surface-variant block leading-tight">Last Updated</span>
+<span class="font-data-mono text-on-surface text-[12px]">2 Mins Ago</span>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute -left-6 lg:-left-12 top-1/4 bg-surface p-4 rounded-xl shadow-xl border border-outline-variant/20 animate-[float_6s_ease-in-out_infinite]">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-error-container flex items-center justify-center text-on-error-container">
+<span class="material-symbols-outlined">warning</span>
+</div>
+<div>
+<span class="font-label-caps text-on-surface-variant block">Alert Detected</span>
+<span class="font-headline-sm text-on-surface text-sm">Paris: Strike Action</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="w-full bg-surface-container-lowest py-[100px] relative border-y border-outline-variant/20">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="flex flex-col items-center text-center mb-stack-lg max-w-2xl mx-auto">
+<span class="font-label-caps text-secondary mb-2 tracking-widest">Core Capabilities</span>
+<h2 class="font-headline-lg text-on-surface">Comprehensive Risk Intelligence</h2>
+<p class="font-body-md text-on-surface-variant mt-4">Our proprietary engine synthesizes millions of data points to deliver clear, actionable insights for any destination globally.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<div class="group bg-surface p-6 rounded-2xl border border-outline-variant/30 hover:border-secondary hover:shadow-xl transition-all duration-300 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-tertiary-fixed/50 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
+<div class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center text-on-primary mb-6 relative z-10">
+<span class="material-symbols-outlined">public</span>
+</div>
+<h3 class="font-headline-sm text-on-surface mb-2 relative z-10">Destination Risk</h3>
+<p class="font-body-sm text-on-surface-variant relative z-10">Macro-level assessment of political stability, economic factors, and general safety indexes for entire regions.</p>
+</div>
+<div class="group bg-surface p-6 rounded-2xl border border-outline-variant/30 hover:border-secondary hover:shadow-xl transition-all duration-300 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-error-container/30 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
+<div class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center text-on-primary mb-6 relative z-10">
+<span class="material-symbols-outlined">gpp_maybe</span>
+</div>
+<h3 class="font-headline-sm text-on-surface mb-2 relative z-10">Security Analysis</h3>
+<p class="font-body-sm text-on-surface-variant relative z-10">Granular tracking of crime rates, localized conflicts, terrorism threats, and civil unrest in real-time.</p>
+</div>
+<div class="group bg-surface p-6 rounded-2xl border border-outline-variant/30 hover:border-secondary hover:shadow-xl transition-all duration-300 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-secondary-fixed/50 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
+<div class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center text-on-primary mb-6 relative z-10">
+<span class="material-symbols-outlined">thunderstorm</span>
+</div>
+<h3 class="font-headline-sm text-on-surface mb-2 relative z-10">Travel Conditions</h3>
+<p class="font-body-sm text-on-surface-variant relative z-10">Live monitoring of extreme weather events, natural disasters, and significant infrastructure disruptions.</p>
+</div>
+<div class="group bg-surface p-6 rounded-2xl border border-outline-variant/30 hover:border-secondary hover:shadow-xl transition-all duration-300 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-tertiary-fixed-dim/40 rounded-bl-full -mr-4 -mt-4 transition-transform group-hover:scale-110"></div>
+<div class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center text-on-primary mb-6 relative z-10">
+<span class="material-symbols-outlined">lightbulb</span>
+</div>
+<h3 class="font-headline-sm text-on-surface mb-2 relative z-10">Smart Recommendations</h3>
+<p class="font-body-sm text-on-surface-variant relative z-10">AI-driven, actionable advice tailored to your specific itinerary, mitigating identified risks proactively.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="w-full py-[100px] max-w-container-max mx-auto px-margin-desktop">
+<div class="flex justify-between items-end mb-stack-lg border-b border-outline-variant/20 pb-4">
+<div>
+<h2 class="font-headline-lg text-on-surface">Monitored Destinations</h2>
+<p class="font-body-md text-on-surface-variant mt-2">Current risk profiles for key global hubs.</p>
+</div>
+<button class="hidden md:flex items-center gap-2 text-secondary font-headline-sm hover:text-on-secondary-container transition-colors">
+                View All <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<div class="bg-surface rounded-2xl overflow-hidden border border-outline-variant/30 shadow-sm hover:shadow-md transition-shadow flex flex-col group">
+<div class="h-40 relative">
+<div class="w-full h-full bg-cover bg-center" data-alt="A vibrant street view of Bengaluru, India, showcasing modern tech parks juxtaposed with traditional architecture, bustling atmosphere, sunny daytime lighting, high contrast, professional photography style." data-location="Bengaluru, India" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCsu3oAFoMgRTeKUBSmdW0RP7CHWV44cGUYeqZJFdiekA05Eubdfen9If2xXX3dG29-bo2pdtIlxh2OT2z6YQGCBLM3pChMom2hMPLC0TAzWaSePLz2ktiYHof1kmK0y40kSwYVUmtK-GKDaovYzM_ttddM7RUOaCjwYG-julJRkqB9kkXKjNgmtJWEeimOPhfAZanRlN8jRO4gqSYA1T4c9r7Z51T8ONCSXa_Q8ouNhcYG3_coNMq0rQ')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-tertiary/60 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+<div>
+<span class="font-headline-sm text-on-primary block leading-tight">Bengaluru</span>
+<span class="font-label-caps text-on-primary/80">India</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface/20 backdrop-blur-sm flex items-center justify-center border border-on-primary/20 text-on-primary">
+<span class="material-symbols-outlined text-sm">map</span>
+</div>
+</div>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-center mb-3">
+<span class="font-body-sm text-on-surface-variant">Overall Risk</span>
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-on-surface">62</span>
+<span class="font-data-mono text-[10px] text-on-surface-variant">/100</span>
+</div>
+</div>
+<div class="w-full h-2 bg-surface-variant rounded-full overflow-hidden mb-4">
+<div class="h-full bg-secondary-container w-[62%] rounded-full"></div>
+</div>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-secondary-container/20 text-on-secondary-container font-label-caps mb-4">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+                            Medium Risk
+                        </div>
+</div>
+<button class="w-full py-2.5 bg-surface-container hover:bg-surface-container-high text-primary font-headline-sm text-sm rounded-lg transition-colors border border-outline-variant/20">
+                        Analyze
+                    </button>
+</div>
+</div>
+<div class="bg-surface rounded-2xl overflow-hidden border border-outline-variant/30 shadow-sm hover:shadow-md transition-shadow flex flex-col group">
+<div class="h-40 relative">
+<div class="w-full h-full bg-cover bg-center" data-alt="The futuristic skyline of Dubai, UAE, featuring the Burj Khalifa piercing through a light haze, warm sunset lighting, sleek modern architecture, high resolution travel photography." data-location="Dubai, UAE" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBz3MvEXUGLwfKUlHv53odrEJ8HrnUqDvTvr66lWJ_5sGPZMI9v9nGBIHxTsbvNOj-1pV-fdoi3bEEgZzDKV6giFZ6gcuUzKDuO2JQk8Mrbmu5B90IjSAZF021MGMUd8gDn-h8tnpfX76Fmvj2juwXwq8vxWtZyReh3YbWLJLjS0iRyw5r9hxrtXMdPmyE0lhbpLwsFJwdTVv52ppCNrU8a4vXrkmisVR2Y4u9WILDkIwxfC-T2AIvuvg')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-tertiary/60 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+<div>
+<span class="font-headline-sm text-on-primary block leading-tight">Dubai</span>
+<span class="font-label-caps text-on-primary/80">UAE</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface/20 backdrop-blur-sm flex items-center justify-center border border-on-primary/20 text-on-primary">
+<span class="material-symbols-outlined text-sm">map</span>
+</div>
+</div>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-center mb-3">
+<span class="font-body-sm text-on-surface-variant">Overall Risk</span>
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-on-surface">24</span>
+<span class="font-data-mono text-[10px] text-on-surface-variant">/100</span>
+</div>
+</div>
+<div class="w-full h-2 bg-surface-variant rounded-full overflow-hidden mb-4">
+<div class="h-full bg-tertiary-fixed-dim w-[24%] rounded-full"></div>
+</div>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-tertiary-fixed/50 text-on-tertiary-fixed font-label-caps mb-4">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+                            Low Risk
+                        </div>
+</div>
+<button class="w-full py-2.5 bg-surface-container hover:bg-surface-container-high text-primary font-headline-sm text-sm rounded-lg transition-colors border border-outline-variant/20">
+                        Analyze
+                    </button>
+</div>
+</div>
+<div class="bg-surface rounded-2xl overflow-hidden border border-outline-variant/30 shadow-sm hover:shadow-md transition-shadow flex flex-col group">
+<div class="h-40 relative">
+<div class="w-full h-full bg-cover bg-center" data-alt="Marina Bay Sands in Singapore at twilight, city lights reflecting on the water, clean and structured urban environment, cool blue and warm gold tones, professional architectural photography." data-location="Singapore" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCgo_oQYGe-CRBdjwAvhUmbpJKlid9DBS7nUJSlJwUAd-sJngyGy3p2psegj6lC5cEmcl647x84gqXZobTzKljPSrlBoPJPBqNduDg8g4l405Oj5QHj5aM5AFdSlXHadKiAzc5zt31b5tRu0xq7oRXwJNwfRrx-UJrbRIMzCdIkHlf9fcEaIPdqs74V0Np1kepOG6LXUTgJJ8ABbDcJszc0Fk3fLd5ZKACr4szkQi4-vPrGXaKz9lAbmg')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-tertiary/60 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+<div>
+<span class="font-headline-sm text-on-primary block leading-tight">Singapore</span>
+<span class="font-label-caps text-on-primary/80">Singapore</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface/20 backdrop-blur-sm flex items-center justify-center border border-on-primary/20 text-on-primary">
+<span class="material-symbols-outlined text-sm">map</span>
+</div>
+</div>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-center mb-3">
+<span class="font-body-sm text-on-surface-variant">Overall Risk</span>
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-on-surface">18</span>
+<span class="font-data-mono text-[10px] text-on-surface-variant">/100</span>
+</div>
+</div>
+<div class="w-full h-2 bg-surface-variant rounded-full overflow-hidden mb-4">
+<div class="h-full bg-tertiary-fixed-dim w-[18%] rounded-full"></div>
+</div>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-tertiary-fixed/50 text-on-tertiary-fixed font-label-caps mb-4">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+                            Very Low Risk
+                        </div>
+</div>
+<button class="w-full py-2.5 bg-surface-container hover:bg-surface-container-high text-primary font-headline-sm text-sm rounded-lg transition-colors border border-outline-variant/20">
+                        Analyze
+                    </button>
+</div>
+</div>
+<div class="bg-surface rounded-2xl overflow-hidden border border-outline-variant/30 shadow-sm hover:shadow-md transition-shadow flex flex-col group">
+<div class="h-40 relative">
+<div class="w-full h-full bg-cover bg-center" data-alt="A bustling crosswalk in Shibuya, Tokyo, neon signs glowing in the evening light, highly organized chaos, crisp detail, moody cinematic lighting, urban street photography style." data-location="Tokyo, Japan" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC0B-hBI0PO5Jrd5j3oRzRaXVViXJtMh13HCfb9aJAa9C_SrUYBAcVsUo3HrCZSi7Q5IOXNzEdNXdHBB4pRrm35XhqesiYWS-h_HPoEPMVkXPF_THy6eMh28Oi7WJv6ihuoe2bBv_qYjWTg-SlRfjqKcmj18bAdapQY7kEqLvQ85F3VnkIO8Tyc1wtL7fpKixRFKkxP7f1cZeXLTklqIjlORsJGj36b9SRuKEs3Hekhjp_NoLdUOpgPiQ')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-tertiary/60 to-transparent"></div>
+<div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+<div>
+<span class="font-headline-sm text-on-primary block leading-tight">Tokyo</span>
+<span class="font-label-caps text-on-primary/80">Japan</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface/20 backdrop-blur-sm flex items-center justify-center border border-on-primary/20 text-on-primary">
+<span class="material-symbols-outlined text-sm">map</span>
+</div>
+</div>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-center mb-3">
+<span class="font-body-sm text-on-surface-variant">Overall Risk</span>
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-on-surface">22</span>
+<span class="font-data-mono text-[10px] text-on-surface-variant">/100</span>
+</div>
+</div>
+<div class="w-full h-2 bg-surface-variant rounded-full overflow-hidden mb-4">
+<div class="h-full bg-tertiary-fixed-dim w-[22%] rounded-full"></div>
+</div>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-tertiary-fixed/50 text-on-tertiary-fixed font-label-caps mb-4">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+                            Low Risk
+                        </div>
+</div>
+<button class="w-full py-2.5 bg-surface-container hover:bg-surface-container-high text-primary font-headline-sm text-sm rounded-lg transition-colors border border-outline-variant/20">
+                        Analyze
+                    </button>
+</div>
+</div>
+</div>
+<button class="md:hidden w-full mt-6 py-3 border border-outline-variant/50 rounded-xl font-headline-sm text-secondary">
+            View All Destinations
+        </button>
+</section>
+<section class="w-full bg-primary py-[80px] mt-auto relative overflow-hidden">
+<div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 32px 32px;"></div>
+<div class="max-w-3xl mx-auto px-margin-desktop text-center relative z-10">
+<h2 class="font-headline-display text-on-primary mb-4">Know the risk before you go.</h2>
+<p class="font-body-lg text-on-primary/80 mb-stack-lg max-w-xl mx-auto">
+                Join thousands of organizations relying on our intelligence to safeguard their people worldwide.
+            </p>
+<button class="px-10 py-5 bg-secondary hover:bg-secondary-fixed text-on-primary font-headline-sm rounded-xl transition-all shadow-xl hover:shadow-2xl active:scale-[0.98] inline-flex items-center gap-3">
+                Analyze My Trip Now
+                <span class="material-symbols-outlined">analytics</span>
+</button>
+</div>
+</section>
+<style>
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</div></main><footer class="w-full bg-surface-container-low py-stack-lg border-t border-outline-variant/30"><div class="max-w-container-max mx-auto px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-stack-md"><div class="flex items-center gap-stack-sm"><img alt="Logo" class="h-6 w-auto grayscale opacity-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCszpGXwm7qipuYZhNfGq3EziMk9GWL0Zvcf_4nmZSjHCBJz6kXHSo42sT4P_QvDRaR2vgVRzzYMjPA-gl6Lj29fWkg_X5DXb7pu_2mAjv5UFMDoXNnefFrJ_y6IBZPYBsGtcQhESR1JaSE8WJBZUCMYDk20TxM-HiJeCiP5KIaZGY6Sf6aVEVRbTRog5skdQXNgRd2JtAtktfDq-ARIbm60UNFzF5Xw6O59osEDmJ82OVsMDyenDozWQ"/><span class="font-label-caps text-on-surface-variant">Smart Travel Risk Analyzer © 2024</span></div><div class="flex gap-stack-md"><a class="font-label-caps text-on-surface-variant hover:text-primary" href="#">Privacy Policy</a><a class="font-label-caps text-on-surface-variant hover:text-primary" href="#">Terms of Service</a></div></div></footer></body></html>

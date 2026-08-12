@@ -1,0 +1,38 @@
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import Home from './pages/Home';
+import Analyze from './pages/Analyze';
+import RiskResult from './pages/RiskResult';
+import Destinations from './pages/Destinations';
+import DestinationDetails from './pages/DestinationDetails';
+import AdminLogin from './pages/AdminLogin';
+import AdminDashboard from './pages/AdminDashboard';
+import NotFound from './pages/NotFound';
+
+function App() {
+  return (
+    <Router>
+      <div className="bg-background font-body-md text-on-surface min-h-screen flex flex-col">
+        <Navbar />
+        <main className="flex-1 w-full pt-16">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/analyze" element={<Analyze />} />
+            <Route path="/analysis/:id" element={<RiskResult />} />
+            <Route path="/destinations" element={<Destinations />} />
+            <Route path="/destinations/:id" element={<DestinationDetails />} />
+            
+            {/* Admin Routes */}
+            <Route path="/admin/login" element={<AdminLogin />} />
+            <Route path="/admin/dashboard" element={<AdminDashboard />} />
+            {/* Add more admin routes here later */}
+            
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </main>
+      </div>
+    </Router>
+  );
+}
+
+export default App;
