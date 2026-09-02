@@ -28,6 +28,14 @@ public class AnalysisResultDTO {
     private String emergencyAmbulance;
     private String emergencyFire;
 
+    // Live External Intelligence Fields
+    private String liveTemperature;
+    private String weatherCondition;
+    private String weatherAlert;
+    private String diplomaticAdvisoryLevel;
+    private String diplomaticWarning;
+    private List<String> activeDisasterAlerts;
+
     // Getters and Setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
@@ -85,4 +93,22 @@ public class AnalysisResultDTO {
 
     public String getEmergencyFire() { return emergencyFire; }
     public void setEmergencyFire(String emergencyFire) { this.emergencyFire = emergencyFire; }
+
+    public String getLiveTemperature() { return liveTemperature; }
+    public void setLiveTemperature(String liveTemperature) { this.liveTemperature = liveTemperature; }
+
+    public String getWeatherCondition() { return weatherCondition; }
+    public void setWeatherCondition(String weatherCondition) { this.weatherCondition = weatherCondition; }
+
+    public String getWeatherAlert() { return weatherAlert; }
+    public void setWeatherAlert(String weatherAlert) { this.weatherAlert = weatherAlert; }
+
+    public String getDiplomaticAdvisoryLevel() { return diplomaticAdvisoryLevel; }
+    public void setDiplomaticAdvisoryLevel(String diplomaticAdvisoryLevel) { this.diplomaticAdvisoryLevel = diplomaticAdvisoryLevel; }
+
+    public String getDiplomaticWarning() { return diplomaticWarning; }
+    public void setDiplomaticWarning(String diplomaticWarning) { this.diplomaticWarning = diplomaticWarning; }
+
+    public List<String> getActiveDisasterAlerts() { return activeDisasterAlerts; }
+    public void setActiveDisasterAlerts(List<String> activeDisasterAlerts) { this.activeDisasterAlerts = activeDisasterAlerts; }
 }

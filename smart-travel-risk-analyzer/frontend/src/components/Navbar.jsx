@@ -1,27 +1,149 @@
+import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import clsx from 'clsx';
+import { Shield, Menu, X, Compass, Zap, UserCheck, Lock } from 'lucide-react';
 
 export default function Navbar() {
   const location = useLocation();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const isAdmin = !!localStorage.getItem('adminToken');
 
   const isActive = (path) => location.pathname === path;
 
   return (
-    <header className="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
-      <div className="h-16 w-full px-margin-desktop flex items-center justify-between max-w-container-max mx-auto">
-        <Link to="/" className="flex items-center gap-stack-md">
-          {/* We will just use an icon or simple text if logo isn't available, but user said use actual assets if possible. For MVP, material icon + text is good */}
-          <span className="material-symbols-outlined text-primary text-3xl">shield</span>
-          <span className="font-headline-sm text-primary uppercase tracking-tight">Smart Travel Risk</span>
+    <header className="fixed top-0 w-full z-50 bg-[#070A11]/85 backdrop-blur-md border-b border-slate-800/80">
+      <div className="h-16 w-full px-4 md:px-8 flex items-center justify-between max-w-7xl mx-auto">
+        
+        {/* Brand Logo */}
+        <Link to="/" className="flex items-center gap-2.5 group">
+          <div className="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 group-hover:bg-cyan-500/20 transition-all shadow-md shadow-cyan-500/10">
+            <Shield className="w-5 h-5" />
+          </div>
+          <div className="flex flex-col">
+            <span className="font-extrabold text-sm text-white tracking-tight leading-none group-hover:text-cyan-400 transition-colors">
+              SENTINEL RISK
+            </span>
+            <span className="text-[10px] font-semibold text-slate-400 tracking-wider uppercase">
+              Intelligence System
+            </span>
+          </div>
         </Link>
-        <nav className="flex items-center gap-stack-lg hidden md:flex">
-          <Link to="/" className={clsx("transition-colors", isActive('/') ? "text-secondary font-bold" : "font-body-sm text-on-surface-variant hover:text-secondary")}>Home</Link>
-          <Link to="/analyze" className={clsx("transition-colors", isActive('/analyze') ? "text-secondary font-bold" : "font-body-sm text-on-surface-variant hover:text-secondary")}>Analyze Trip</Link>
-          <Link to="/destinations" className={clsx("transition-colors", isActive('/destinations') ? "text-secondary font-bold" : "font-body-sm text-on-surface-variant hover:text-secondary")}>Destinations</Link>
-          <Link to="/admin/login" className="px-stack-md py-base bg-secondary text-on-secondary rounded-lg font-body-sm hover:bg-on-secondary-container transition-all">Admin Login</Link>
+
+        {/* Desktop Navigation Links */}
+        <nav className="hidden md:flex items-center gap-6 text-xs font-semibold">
+          <Link
+            to="/"
+            className={`transition-all py-1 border-b-2 ${
+              isActive('/') 
+                ? 'text-cyan-400 border-cyan-400 font-bold' 
+                : 'text-slate-400 border-transparent hover:text-slate-200'
+            }`}
+          >
+            Home
+          </Link>
+
+          <Link
+            to="/analyze"
+            className={`transition-all py-1 border-b-2 flex items-center gap-1.5 ${
+              isActive('/analyze') 
+                ? 'text-cyan-400 border-cyan-400 font-bold' 
+                : 'text-slate-400 border-transparent hover:text-slate-200'
+            }`}
+          >
+            <Zap className="w-3.5 h-3.5" />
+            <span>Analyze Trip</span>
+          </Link>
+
+          <Link
+            to="/destinations"
+            className={`transition-all py-1 border-b-2 flex items-center gap-1.5 ${
+              isActive('/destinations') 
+                ? 'text-cyan-400 border-cyan-400 font-bold' 
+                : 'text-slate-400 border-transparent hover:text-slate-200'
+            }`}
+          >
+            <Compass className="w-3.5 h-3.5" />
+            <span>Destinations</span>
+          </Link>
         </nav>
-        {/* Mobile menu toggle would go here */}
+
+        {/* Desktop Right CTA / Admin Button */}
+        <div className="hidden md:flex items-center gap-3">
+          {isAdmin ? (
+            <Link
+              to="/admin"
+              className="px-3.5 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-bold transition-all flex items-center gap-1.5"
+            >
+              <UserCheck className="w-3.5 h-3.5" />
+              <span>Admin Portal</span>
+            </Link>
+          ) : (
+            <Link
+              to="/admin/login"
+              className="px-3.5 py-1.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 text-slate-300 border border-slate-700 hover:border-slate-600 text-xs font-bold transition-all flex items-center gap-1.5"
+            >
+              <Lock className="w-3.5 h-3.5 text-cyan-400" />
+              <span>Admin Sign In</span>
+            </Link>
+          )}
+        </div>
+
+        {/* Mobile Menu Hamburger Toggle */}
+        <div className="md:hidden flex items-center">
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-all"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
+
       </div>
+
+      {/* Mobile Navigation Drawer */}
+      {mobileMenuOpen && (
+        <div className="md:hidden bg-[#070A11]/95 border-b border-slate-800 px-4 py-4 space-y-3 backdrop-blur-xl animate-fade-in">
+          <Link
+            to="/"
+            onClick={() => setMobileMenuOpen(false)}
+            className={`block px-3 py-2 rounded-lg text-sm font-semibold ${isActive('/') ? 'bg-cyan-500/10 text-cyan-400' : 'text-slate-300 hover:bg-slate-800'}`}
+          >
+            Home
+          </Link>
+          <Link
+            to="/analyze"
+            onClick={() => setMobileMenuOpen(false)}
+            className={`block px-3 py-2 rounded-lg text-sm font-semibold ${isActive('/analyze') ? 'bg-cyan-500/10 text-cyan-400' : 'text-slate-300 hover:bg-slate-800'}`}
+          >
+            Analyze Trip
+          </Link>
+          <Link
+            to="/destinations"
+            onClick={() => setMobileMenuOpen(false)}
+            className={`block px-3 py-2 rounded-lg text-sm font-semibold ${isActive('/destinations') ? 'bg-cyan-500/10 text-cyan-400' : 'text-slate-300 hover:bg-slate-800'}`}
+          >
+            Destinations
+          </Link>
+          <div className="pt-2 border-t border-slate-800">
+            {isAdmin ? (
+              <Link
+                to="/admin"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block text-center px-4 py-2 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-xs font-bold"
+              >
+                Admin Portal
+              </Link>
+            ) : (
+              <Link
+                to="/admin/login"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block text-center px-4 py-2 rounded-lg bg-slate-900 text-slate-300 border border-slate-800 text-xs font-bold"
+              >
+                Admin Sign In
+              </Link>
+            )}
+          </div>
+        </div>
+      )}
     </header>
   );
 }

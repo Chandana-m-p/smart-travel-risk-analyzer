@@ -1,39 +1,44 @@
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
-import clsx from 'clsx';
+import { Shield, Zap, Calendar, Clock, MapPin, User, ArrowRight, AlertTriangle, Sparkles } from 'lucide-react';
 
 export default function Analyze() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const preSelectedDestId = searchParams.get('destinationId');
+
   const [destinations, setDestinations] = useState([]);
-  
-  const [formData, setFormData] = useState({
-    destinationId: '',
-    travelDate: '',
-    duration: 5,
-    travelType: 'business',
-    travelerProfile: 'frequent'
-  });
-  
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
+  const [formData, setFormData] = useState({
+    destinationId: preSelectedDestId || '',
+    travelDate: new Date().toISOString().split('T')[0],
+    duration: 7,
+    travelType: 'business',
+    travelerProfile: 'solo'
+  });
+
   useEffect(() => {
-    // Fetch destinations for dropdown
     axios.get('http://localhost:8081/api/destinations')
       .then(res => {
         setDestinations(res.data);
         if (res.data.length > 0) {
-          setFormData(prev => ({ ...prev, destinationId: res.data[0].id }));
+          // If query param exists, select it, otherwise default to first
+          const targetId = preSelectedDestId && res.data.some(d => String(d.id) === String(preSelectedDestId))
+            ? preSelectedDestId
+            : res.data[0].id;
+          setFormData(prev => ({ ...prev, destinationId: targetId }));
         }
       })
       .catch(err => console.error("Failed to load destinations", err));
-  }, []);
+  }, [preSelectedDestId]);
 
   const handleAnalyze = async (e) => {
     e.preventDefault();
     if (!formData.destinationId || !formData.travelDate || !formData.duration) {
-      setError('Please fill in all fields');
+      setError('Please fill in all required travel parameters.');
       return;
     }
     
@@ -45,182 +50,206 @@ export default function Analyze() {
       navigate(`/analysis/${res.data.id}`);
     } catch (err) {
       console.error(err);
-      setError('Analysis failed. Please try again.');
+      setError('Trip analysis failed. Ensure backend service is reachable.');
       setLoading(false);
     }
   };
 
+  const selectedDestination = destinations.find(d => String(d.id) === String(formData.destinationId));
+
   return (
-    <div className="flex flex-col w-full max-w-container-max mx-auto px-margin-desktop py-stack-lg gap-stack-lg relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-secondary-fixed/30 rounded-full blur-[120px] -z-10 mix-blend-multiply opacity-50 translate-x-1/3 -translate-y-1/3 pointer-events-none"></div>
+    <div className="min-h-screen bg-[#070A11] text-slate-100 py-12 px-4 md:px-8 max-w-7xl mx-auto relative overflow-hidden font-sans">
       
-      <div className="flex flex-col gap-stack-sm max-w-3xl pt-margin-desktop relative z-10">
-        <div className="flex items-center gap-stack-md mb-stack-md">
-          <div className="w-12 h-[2px] bg-secondary"></div>
-          <span className="font-label-caps text-label-caps text-secondary uppercase tracking-widest">Pre-Travel Intelligence</span>
+      {/* Background Ambient Glow */}
+      <div className="absolute top-0 left-1/3 w-[600px] h-[600px] bg-cyan-500/10 rounded-full blur-[160px] pointer-events-none"></div>
+
+      {/* Page Header */}
+      <div className="max-w-3xl mb-10">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-bold uppercase tracking-wider mb-3">
+          <Sparkles className="w-3.5 h-3.5" />
+          <span>Pre-Travel Risk Assessment</span>
         </div>
-        <h1 className="font-headline-display text-headline-display text-on-surface">Analyze Your Trip</h1>
-        <p className="font-body-lg text-body-lg text-on-surface-variant">Enter your travel details to generate a predictive destination risk assessment covering security, health, and geopolitical metrics.</p>
+        <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">Analyze Trip Risk</h1>
+        <p className="text-slate-400 text-sm sm:text-base mt-2">Generate a real-time risk assessment evaluating security, health, climate, and civil stability metrics for your travel itinerary.</p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter relative z-10">
-        <div className="col-span-1 lg:col-span-7 xl:col-span-8 flex flex-col gap-stack-md">
-          <form onSubmit={handleAnalyze} className="bg-surface-container shadow-md rounded-2xl p-stack-lg flex flex-col gap-stack-lg" id="travel-analysis-form">
-            {error && <div className="text-error bg-error-container p-3 rounded">{error}</div>}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        {/* Left Form Workspace */}
+        <div className="lg:col-span-7">
+          <form onSubmit={handleAnalyze} className="glass-card rounded-2xl p-6 sm:p-8 border border-slate-800 space-y-6">
             
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
-              <div className="flex flex-col gap-stack-sm md:col-span-2">
-                <label className="font-data-mono text-data-mono text-on-surface-variant">Destination</label>
-                <div className="relative group">
-                  <span className="material-symbols-outlined absolute left-stack-md top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-secondary transition-colors">search</span>
-                  <select 
-                    className="w-full bg-surface shadow-sm rounded-lg pl-[48px] pr-stack-md py-stack-md font-body-md text-body-md text-on-surface focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all appearance-none"
-                    value={formData.destinationId}
-                    onChange={(e) => setFormData({...formData, destinationId: e.target.value})}
-                  >
-                    <option value="">Select a destination</option>
-                    {destinations.map(d => (
-                      <option key={d.id} value={d.id}>{d.name}, {d.country}</option>
-                    ))}
-                  </select>
-                </div>
+            {error && (
+              <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-semibold flex items-center gap-2">
+                <AlertTriangle className="w-4 h-4 shrink-0" />
+                <span>{error}</span>
               </div>
-              
-              <div className="flex flex-col gap-stack-sm">
-                <label className="font-data-mono text-data-mono text-on-surface-variant">Departure Date</label>
-                <div className="relative group">
-                  <span className="material-symbols-outlined absolute left-stack-md top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-secondary transition-colors">calendar_today</span>
-                  <input 
-                    className="w-full bg-surface shadow-sm rounded-lg pl-[48px] pr-stack-md py-stack-md font-body-md text-body-md text-on-surface focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all" 
+            )}
+
+            {/* Destination Selection */}
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+                Target Destination
+              </label>
+              <div className="relative">
+                <MapPin className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <select
+                  value={formData.destinationId}
+                  onChange={(e) => setFormData({ ...formData, destinationId: e.target.value })}
+                  className="w-full bg-slate-900/90 border border-slate-800 focus:border-cyan-500 rounded-xl py-3 pl-10 pr-4 text-xs text-slate-100 focus:outline-none appearance-none font-semibold transition-all"
+                >
+                  <option value="">Select target location...</option>
+                  {destinations.map(d => (
+                    <option key={d.id} value={d.id}>{d.name}, {d.country}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {/* Travel Date & Duration */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+                  Departure Date
+                </label>
+                <div className="relative">
+                  <Calendar className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
                     type="date"
                     value={formData.travelDate}
-                    onChange={(e) => setFormData({...formData, travelDate: e.target.value})}
+                    onChange={(e) => setFormData({ ...formData, travelDate: e.target.value })}
+                    className="w-full bg-slate-900/90 border border-slate-800 focus:border-cyan-500 rounded-xl py-3 pl-10 pr-4 text-xs text-slate-100 focus:outline-none transition-all"
                   />
                 </div>
               </div>
-              
-              <div className="flex flex-col gap-stack-sm">
-                <label className="font-data-mono text-data-mono text-on-surface-variant">Duration (Days)</label>
-                <div className="relative group">
-                  <span className="material-symbols-outlined absolute left-stack-md top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-secondary transition-colors">schedule</span>
-                  <input 
-                    className="w-full bg-surface shadow-sm rounded-lg pl-[48px] pr-stack-md py-stack-md font-body-md text-body-md text-on-surface focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all" 
-                    type="number" min="1"
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+                  Duration (Days)
+                </label>
+                <div className="relative">
+                  <Clock className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="number"
+                    min="1"
+                    max="365"
                     value={formData.duration}
-                    onChange={(e) => setFormData({...formData, duration: parseInt(e.target.value) || ''})}
+                    onChange={(e) => setFormData({ ...formData, duration: parseInt(e.target.value) || 1 })}
+                    className="w-full bg-slate-900/90 border border-slate-800 focus:border-cyan-500 rounded-xl py-3 pl-10 pr-4 text-xs text-slate-100 focus:outline-none transition-all"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="flex flex-col gap-stack-sm">
-              <label className="font-data-mono text-data-mono text-on-surface-variant">Travel Type</label>
-              <div className="flex flex-wrap gap-stack-sm">
-                {['solo', 'family', 'business', 'adventure', 'backpacking'].map(type => (
-                  <button 
-                    key={type}
+            {/* Travel Type Selectors */}
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+                Travel Category
+              </label>
+              <div className="flex flex-wrap gap-2">
+                {['business', 'leisure', 'solo', 'family', 'backpacking'].map(t => (
+                  <button
+                    key={t}
                     type="button"
-                    onClick={() => setFormData({...formData, travelType: type})}
-                    className={clsx(
-                      "font-label-caps text-label-caps px-stack-md py-stack-sm rounded-full transition-all capitalize",
-                      formData.travelType === type 
-                        ? "bg-primary text-on-primary shadow-md" 
-                        : "bg-surface text-on-surface shadow-sm hover:bg-surface-container-high"
-                    )}
+                    onClick={() => setFormData({ ...formData, travelType: t })}
+                    className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all border ${
+                      formData.travelType === t 
+                        ? 'bg-cyan-500 text-slate-950 border-cyan-400 shadow-lg shadow-cyan-500/20 font-bold' 
+                        : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-white'
+                    }`}
                   >
-                    {type}
+                    {t}
                   </button>
                 ))}
               </div>
             </div>
 
-            <div className="flex flex-col gap-stack-sm">
-              <label className="font-data-mono text-data-mono text-on-surface-variant">Traveler Profile</label>
-              <div className="flex flex-wrap gap-stack-sm">
-                {['first-time', 'frequent'].map(profile => (
-                  <button 
-                    key={profile}
+            {/* Traveler Profile Selectors */}
+            <div>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+                Traveler Profile Risk Mode
+              </label>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { key: 'solo', label: 'Solo Traveler' },
+                  { key: 'frequent', label: 'Frequent Traveler' },
+                  { key: 'first-time', label: 'First-time Visitor' },
+                  { key: 'business-delegation', label: 'Business Delegation' }
+                ].map(p => (
+                  <button
+                    key={p.key}
                     type="button"
-                    onClick={() => setFormData({...formData, travelerProfile: profile})}
-                    className={clsx(
-                      "font-label-caps text-label-caps px-stack-md py-stack-sm rounded-full transition-all capitalize",
-                      formData.travelerProfile === profile 
-                        ? "bg-primary text-on-primary shadow-md" 
-                        : "bg-surface text-on-surface shadow-sm hover:bg-surface-container-high"
-                    )}
+                    onClick={() => setFormData({ ...formData, travelerProfile: p.key })}
+                    className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all border ${
+                      formData.travelerProfile === p.key 
+                        ? 'bg-emerald-500 text-slate-950 border-emerald-400 shadow-lg shadow-emerald-500/20 font-bold' 
+                        : 'bg-slate-900 text-slate-400 border-slate-800 hover:text-white'
+                    }`}
                   >
-                    {profile}
+                    {p.label}
                   </button>
                 ))}
               </div>
             </div>
 
-            <div className="pt-stack-md mt-auto">
-              <button 
-                type="submit"
-                disabled={loading}
-                className="w-full bg-secondary text-on-secondary font-headline-sm text-headline-sm py-stack-md rounded-xl shadow-lg hover:bg-on-secondary-fixed-variant hover:-translate-y-1 transition-all flex items-center justify-center gap-stack-sm group disabled:opacity-70 disabled:hover:-translate-y-0"
-              >
-                <span>{loading ? 'Analyzing...' : 'Analyze Travel Risk'}</span>
-                {!loading && <span className="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>}
-              </button>
-            </div>
+            {/* Submit Action */}
+            <button
+              type="submit"
+              disabled={loading}
+              className="glow-btn w-full py-4 rounded-xl text-sm font-extrabold flex items-center justify-center gap-2 mt-8 disabled:opacity-50 transition-all"
+            >
+              <Zap className="w-4 h-4 text-slate-950 fill-slate-950" />
+              <span>{loading ? 'Evaluating Risk Parameters...' : 'Generate Risk Analysis Report'}</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+
           </form>
         </div>
 
-        <div className="col-span-1 lg:col-span-5 xl:col-span-4">
-          <div className="bg-surface-container-high shadow-xl rounded-2xl h-full flex flex-col overflow-hidden group">
-            <div className="relative h-64 w-full bg-surface-dim overflow-hidden flex items-center justify-center">
-              {/* Optional: Add image preview logic here if destination is selected */}
-              <span className="material-symbols-outlined text-6xl text-surface-tint">travel_explore</span>
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent"></div>
-              
-              <div className="absolute bottom-stack-md left-stack-md right-stack-md flex justify-between items-end">
-                <div className="flex flex-col gap-base">
-                  <span className="font-label-caps text-label-caps text-on-primary/80 uppercase">Target Location</span>
-                  <h3 className="font-headline-md text-headline-md text-on-primary">
-                    {formData.destinationId ? destinations.find(d => d.id == formData.destinationId)?.name : 'Select a location'}
-                  </h3>
-                </div>
+        {/* Right Intelligence Preview Panel */}
+        <div className="lg:col-span-5">
+          <div className="glass-card rounded-2xl p-6 border border-slate-800 h-full flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between border-b border-slate-800 pb-4 mb-6">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-400">Node Target Preview</span>
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span>
+                </span>
               </div>
+
+              {selectedDestination ? (
+                <div>
+                  <div className="text-2xl font-extrabold text-white">{selectedDestination.name}</div>
+                  <div className="text-xs text-cyan-400 font-semibold mb-4">{selectedDestination.country}</div>
+                  <p className="text-xs text-slate-400 leading-relaxed mb-6">
+                    {selectedDestination.description}
+                  </p>
+
+                  <div className="space-y-2 text-xs">
+                    <div className="flex justify-between py-2 border-b border-slate-800/60">
+                      <span className="text-slate-400">Best Season</span>
+                      <span className="font-semibold text-slate-200">{selectedDestination.bestTravelSeason}</span>
+                    </div>
+                    <div className="flex justify-between py-2 border-b border-slate-800/60">
+                      <span className="text-slate-400">Police Hotline</span>
+                      <span className="font-mono text-emerald-400 font-bold">{selectedDestination.emergencyPolice}</span>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="py-12 text-center text-slate-500 text-xs">
+                  Select a destination node from the form to view real-time intelligence summary.
+                </div>
+              )}
             </div>
-            
-            <div className="p-stack-lg flex flex-col gap-stack-md flex-grow bg-surface-container-highest">
-              <div className="flex justify-between items-center">
-                <span className="font-data-mono text-data-mono text-on-surface">Live Intelligence Preview</span>
-                <span className="material-symbols-outlined text-secondary text-[18px] animate-pulse">sensors</span>
-              </div>
-              
-              <div className="grid grid-cols-2 gap-stack-md mt-stack-sm">
-                <div className="bg-surface shadow-sm rounded-lg p-stack-md flex flex-col gap-base">
-                  <span className="material-symbols-outlined text-on-surface-variant text-[20px]">medical_services</span>
-                  <span className="font-label-caps text-label-caps text-on-surface-variant uppercase mt-base">Health Risk</span>
-                  <div className="w-full h-1 bg-surface-container rounded-full mt-base overflow-hidden">
-                    <div className="w-[65%] h-full bg-secondary-fixed-dim rounded-full"></div>
-                  </div>
-                </div>
-                
-                <div className="bg-surface shadow-sm rounded-lg p-stack-md flex flex-col gap-base">
-                  <span className="material-symbols-outlined text-on-surface-variant text-[20px]">policy</span>
-                  <span className="font-label-caps text-label-caps text-on-surface-variant uppercase mt-base">Political</span>
-                  <div className="w-full h-1 bg-surface-container rounded-full mt-base overflow-hidden">
-                    <div className="w-[40%] h-full bg-secondary rounded-full"></div>
-                  </div>
-                </div>
-                
-                <div className="bg-surface shadow-sm rounded-lg p-stack-md flex flex-col gap-base col-span-2">
-                  <div className="flex items-center gap-stack-sm">
-                    <span className="material-symbols-outlined text-on-surface-variant text-[20px]">info</span>
-                    <span className="font-label-caps text-label-caps text-on-surface-variant uppercase">Insight</span>
-                  </div>
-                  <span className="font-body-sm text-body-sm text-on-surface mt-stack-sm">
-                    Fill out the form and analyze to see the full threat assessment for your selected location.
-                  </span>
-                </div>
-              </div>
+
+            <div className="mt-8 p-4 rounded-xl bg-slate-900/80 border border-slate-800/80 text-[11px] text-slate-400">
+              🛡️ Sentinel risk engine calculates a weighted index based on 6 environmental and security risk vectors.
             </div>
           </div>
         </div>
+
       </div>
     </div>
   );
