@@ -23,6 +23,8 @@ export default function ItineraryPlanner() {
 
   const [startDate, setStartDate] = useState(new Date().toISOString().split('T')[0]);
   const [evaluated, setEvaluated] = useState(false);
+  const [isOptimizing, setIsOptimizing] = useState(false);
+  const [optimizationApplied, setOptimizationApplied] = useState(false);
 
   const addStop = () => {
     if (stops.length >= 5) return;
@@ -31,15 +33,18 @@ export default function ItineraryPlanner() {
       ...prev,
       { id: Date.now(), cityName: nextCity, duration: 3, transitMode: 'flight' }
     ]);
+    setOptimizationApplied(false);
   };
 
   const removeStop = (id) => {
     if (stops.length <= 2) return;
     setStops(prev => prev.filter(s => s.id !== id));
+    setOptimizationApplied(false);
   };
 
   const updateStop = (id, field, val) => {
     setStops(prev => prev.map(s => s.id === id ? { ...s, [field]: val } : s));
+    setOptimizationApplied(false);
   };
 
   // Cumulative Risk Calculation Engine
@@ -109,6 +114,87 @@ export default function ItineraryPlanner() {
   };
 
   const telemetry = calculateRouteTelemetry();
+
+  // AI Optimizer Recommendations Logic
+  const getAISafetyRecommendations = () => {
+    const recs = [];
+    let potentialScoreReduction = 0;
+    const isBusUsed = stops.some(s => s.transitMode === 'overnight_bus');
+    const isRoadUsed = stops.some(s => s.transitMode === 'road');
+    const highRiskStops = stops.filter(s => {
+      const preset = PRESET_CITIES.find(c => c.name.toLowerCase() === s.cityName.toLowerCase());
+      return preset && preset.baseScore >= 50;
+    });
+
+    if (isBusUsed) {
+      recs.push({
+        type: 'TRANSIT_UPGRADE',
+        icon: Train,
+        title: 'Upgrade Overnight Bus to High-Speed Rail / Flight',
+        description: 'Overnight bus routes introduce elevated nighttime security hazards (+12 risk penalty). Upgrading to High-Speed Rail or Commercial Flights reduces risk by ~18%.',
+        impact: '-14 pts'
+      });
+      potentialScoreReduction += 14;
+    }
+
+    if (isRoadUsed) {
+      recs.push({
+        type: 'ROAD_SAFETY',
+        icon: ShieldAlert,
+        title: 'Daylight Driving Window Protocol',
+        description: 'Switch long-distance road transit to daytime departures between 08:00 and 16:00 to bypass highway piracy and low visibility risks.',
+        impact: '-6 pts'
+      });
+      potentialScoreReduction += 6;
+    }
+
+    if (highRiskStops.length > 0) {
+      recs.push({
+        type: 'DURATION_BALANCE',
+        icon: Clock,
+        title: `Optimize Stay Exposure in Elevated Risk Zones (${highRiskStops.map(h => h.cityName).join(', ')})`,
+        description: `Cap high-risk city stay duration to <= 2 days and expand low-risk safe hubs (e.g. Tokyo / Singapore) to lower cumulative itinerary exposure score.`,
+        impact: '-8 pts'
+      });
+      potentialScoreReduction += 8;
+    }
+
+    if (recs.length === 0) {
+      recs.push({
+        type: 'OPTIMAL',
+        icon: ShieldCheck,
+        title: 'Route Security Profile Optimal',
+        description: 'Your current transit modes and city sequence meet maximum travel security standards.',
+        impact: '0 pts'
+      });
+    }
+
+    const optimizedScore = Math.max(12, telemetry.cumulativeScore - potentialScoreReduction);
+    return { recs, potentialScoreReduction, optimizedScore };
+  };
+
+  const aiOptimization = getAISafetyRecommendations();
+
+  const handleApplyAIOptimization = () => {
+    setIsOptimizing(true);
+    setTimeout(() => {
+      setStops(prev => prev.map(s => {
+        let newMode = s.transitMode;
+        if (s.transitMode === 'overnight_bus') newMode = 'bullet_train';
+        if (s.transitMode === 'road') newMode = 'flight';
+
+        const preset = PRESET_CITIES.find(c => c.name.toLowerCase() === s.cityName.toLowerCase());
+        let newDuration = s.duration;
+        if (preset && preset.baseScore >= 50 && s.duration > 2) {
+          newDuration = 2;
+        }
+
+        return { ...s, transitMode: newMode, duration: newDuration };
+      }));
+      setIsOptimizing(false);
+      setOptimizationApplied(true);
+    }, 600);
+  };
 
   const getRiskBadge = (score) => {
     if (score <= 25) return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">VERY LOW RISK</span>;
@@ -250,14 +336,83 @@ export default function ItineraryPlanner() {
 
         {/* Right Column: Cumulative Risk Telemetry & Day-by-Day Visual Timeline */}
         <div className="lg:col-span-7 space-y-6">
+
+          {/* AI ITINERARY SAFETY OPTIMIZER WIDGET */}
+          <div className="glass-card rounded-2xl p-6 border border-cyan-500/30 bg-gradient-to-br from-cyan-950/20 via-slate-950/80 to-purple-950/20 space-y-4 relative overflow-hidden">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-400 shrink-0">
+                  <Sparkles className="w-5 h-5 animate-pulse" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h3 className="text-base font-extrabold text-white">Automated AI Itinerary Safety Optimizer</h3>
+                    {optimizationApplied && (
+                      <span className="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-400 text-[10px] font-mono font-bold border border-emerald-500/30 flex items-center gap-1">
+                        <CheckCircle2 className="w-3 h-3" /> AI OPTIMIZED
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs text-slate-400">Scan itinerary corridor hazards and apply dynamic transit upgrades.</p>
+                </div>
+              </div>
+
+              {aiOptimization.potentialScoreReduction > 0 && !optimizationApplied && (
+                <button
+                  onClick={handleApplyAIOptimization}
+                  disabled={isOptimizing}
+                  className="glow-btn px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-2 shrink-0 self-stretch sm:self-auto justify-center"
+                >
+                  {isOptimizing ? (
+                    <>
+                      <Sparkles className="w-3.5 h-3.5 animate-spin" />
+                      <span>Optimizing Route...</span>
+                    </>
+                  ) : (
+                    <>
+                      <ShieldCheck className="w-3.5 h-3.5" />
+                      <span>Apply AI Safety Recommendation (-{aiOptimization.potentialScoreReduction} pts)</span>
+                    </>
+                  )}
+                </button>
+              )}
+            </div>
+
+            {/* AI Safety Recommendations Breakdown */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              {aiOptimization.recs.map((rec, idx) => {
+                const IconComponent = rec.icon;
+                return (
+                  <div key={idx} className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 flex items-start gap-2.5">
+                    <div className="w-7 h-7 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0 mt-0.5">
+                      <IconComponent className="w-3.5 h-3.5" />
+                    </div>
+                    <div className="space-y-0.5 flex-1">
+                      <div className="flex justify-between items-center text-xs font-extrabold text-slate-200">
+                        <span>{rec.title}</span>
+                        <span className="font-mono text-cyan-400 text-[10px]">{rec.impact}</span>
+                      </div>
+                      <p className="text-[11px] text-slate-400 leading-snug">{rec.description}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
           
           {/* Cumulative Route Brief Card */}
           <div className="glass-card rounded-2xl p-6 sm:p-8 border border-slate-800 space-y-6">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
               <div>
                 <span className="text-slate-400 text-xs font-bold uppercase tracking-wider block mb-1">Cumulative Itinerary Risk Score</span>
-                <div className="text-5xl font-black text-white mb-2">
-                  {telemetry.cumulativeScore} <span className="text-slate-500 text-lg font-medium">/ 100</span>
+                <div className="text-5xl font-black text-white mb-2 flex items-baseline gap-3">
+                  <span>{telemetry.cumulativeScore}</span>
+                  <span className="text-slate-500 text-lg font-medium">/ 100</span>
+                  {optimizationApplied && (
+                    <span className="text-xs font-bold text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded-lg border border-emerald-500/30 font-mono">
+                      Score Optimized!
+                    </span>
+                  )}
                 </div>
                 {getRiskBadge(telemetry.cumulativeScore)}
               </div>

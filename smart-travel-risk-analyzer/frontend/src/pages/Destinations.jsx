@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { Search, MapPin, Compass, ArrowRight, ShieldCheck, PhoneCall, Sparkles, Filter, Shield, Bell } from 'lucide-react';
 import ThreatAlertSubscriptionModal from '../components/ThreatAlertSubscriptionModal';
+import WorldRiskMap from '../components/WorldRiskMap';
 
 export default function Destinations() {
   const [destinations, setDestinations] = useState([]);
@@ -55,12 +56,12 @@ export default function Destinations() {
   });
 
   return (
-    <div className="min-h-screen bg-[#070A11] text-slate-100 py-12 px-4 md:px-8 max-w-7xl mx-auto relative overflow-hidden font-sans">
+    <div className="min-h-screen bg-[#070A11] text-slate-100 py-12 px-4 md:px-8 max-w-7xl mx-auto relative overflow-hidden font-sans space-y-10">
       
       {/* Background Spotlights */}
       <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none"></div>
 
-      <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-6 mb-12 border-b border-slate-800 pb-8">
+      <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-6 pb-6 border-b border-slate-800">
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-bold uppercase tracking-wider mb-3">
             <Sparkles className="w-3.5 h-3.5" />
@@ -98,6 +99,9 @@ export default function Destinations() {
           </div>
         </div>
       </div>
+
+      {/* Interactive Global Geospatial Risk Heatmap */}
+      <WorldRiskMap />
 
       {/* Destinations Cards Grid */}
       {loading ? (

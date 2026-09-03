@@ -336,6 +336,29 @@ export default function RiskResult() {
             </div>
           </div>
 
+          {/* AI COPILOT RISK MITIGATION ADVISOR */}
+          <div className="glass-card rounded-2xl p-6 border border-cyan-500/30 bg-gradient-to-br from-slate-900/90 via-cyan-950/20 to-slate-900/90 space-y-3">
+            <div className="flex items-center gap-2 text-cyan-400 text-xs font-extrabold uppercase tracking-wider">
+              <ShieldCheck className="w-4 h-4 text-cyan-400" />
+              <span>AI Copilot Risk Mitigation Protocol</span>
+            </div>
+            
+            <p className="text-xs text-slate-300 leading-relaxed">
+              Based on active threat vectors in <strong className="text-white">{data.destination}</strong>:
+            </p>
+
+            <div className="space-y-2 text-xs font-mono">
+              <div className="p-2.5 rounded-lg bg-slate-950/80 border border-slate-800 text-slate-300 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-cyan-400"></span>
+                <span>Active Profile: <strong className="text-cyan-400">{data.weightProfileApplied || 'Standard Baseline'}</strong></span>
+              </div>
+              <div className="p-2.5 rounded-lg bg-slate-950/80 border border-slate-800 text-slate-300 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-purple-400"></span>
+                <span>Weight Allocation: <strong className="text-purple-300">{data.weightBreakdown || 'Security 25%, Crime 20%'}</strong></span>
+              </div>
+            </div>
+          </div>
+
           {/* Tactical Guidance & Recommendations */}
           <div className="glass-card rounded-2xl p-6 border border-slate-800">
             <div className="flex items-center gap-2 text-cyan-400 text-xs font-bold uppercase tracking-wider mb-4">

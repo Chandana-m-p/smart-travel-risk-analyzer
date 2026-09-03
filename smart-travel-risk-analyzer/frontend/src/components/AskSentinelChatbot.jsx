@@ -2,6 +2,8 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Bot, MessageSquare, X, Send, Sparkles, Shield, AlertTriangle, CheckCircle2, ChevronRight, User, RefreshCw } from 'lucide-react';
 
 const SUGGESTED_PROMPTS = [
+  "🚨 Emergency SOS Protocol",
+  "🚆 Safe Transit Guide",
   "Is night travel safe in Paris?",
   "Dubai medical insurance requirements?",
   "Tokyo public transit late-night safety?",
@@ -12,7 +14,7 @@ const INITIAL_MESSAGES = [
   {
     id: 1,
     sender: 'bot',
-    text: "Hello! I am **Sentinel AI**, your live travel safety concierge. How can I assist with your safety intelligence today?",
+    text: "Hello! I am **Sentinel AI**, your enterprise travel safety concierge & crisis copilot. How can I assist with your safety intelligence today?",
     timestamp: 'Just now'
   }
 ];
@@ -37,6 +39,20 @@ export default function AskSentinelChatbot() {
   const generateAIResponse = (userQuery) => {
     const q = userQuery.toLowerCase();
 
+    if (q.includes('emergency') || q.includes('sos') || q.includes('crisis')) {
+      return {
+        text: "🚨 **EMERGENCY SOS CRISIS ACTION PROTOCOL**:\n\n1. **Immediate Safety**: Move to a well-lit, populated public area or secure indoor building.\n2. **Universal Emergency Dispatch**: Dial **112** (Global SOS) or local police emergency line immediately.\n3. **Embassy Hotline**: Contact your home country's diplomatic mission or consular emergency assistance desk.\n4. **Offline Emergency Vault**: Access stored passport digital copy, insurance card, and blood group details in the 'Offline Vault' tab.",
+        recommendation: "Global SOS Emergency Hotline: Dial 112 / 911"
+      };
+    }
+
+    if (q.includes('transit') || q.includes('train') || q.includes('bus') || q.includes('flight') || q.includes('taxi')) {
+      return {
+        text: "🚆 **SAFE TRANSIT & CORRIDOR ADVISORY**:\n\n• **Rail & Bullet Train**: Prefer high-speed rail corridors during daytime. Reserve seats in primary cars.\n• **Night Highway Buses**: Avoid overnight inter-city bus legs in high-risk zones. Upgrading to rail/air reduces transit risk by up to 25%.\n• **Ride-Hailing Safety**: Verify license plate & driver badge before entering vehicles. Share live GPS trip status with emergency contacts.",
+        recommendation: "Use the 'Itinerary Planner' tab for 1-Click AI Route Optimization."
+      };
+    }
+
     if (q.includes('paris') || q.includes('montmartre')) {
       return {
         text: "🗼 **Paris & Montmartre Travel Safety Brief**:\n\n• **Overall Risk Level**: LOW (42/100).\n• **Night Travel**: Montmartre is vibrant but exercise heightened vigilance near Sacré-Cœur and Pigalle metro stations after dark due to pickpocketing.\n• **Action Protocol**: Keep wallets in front pockets, avoid street gambling games, and use registered G7 taxis for late-night transit.",
@@ -51,7 +67,7 @@ export default function AskSentinelChatbot() {
       };
     }
 
-    if (q.includes('tokyo') || q.includes('japan') || q.includes('transit')) {
+    if (q.includes('tokyo') || q.includes('japan')) {
       return {
         text: "🇯🇵 **Tokyo Safety & Public Transit Intelligence**:\n\n• **Overall Risk Level**: VERY LOW (15/100).\n• **Transit Safety**: Tokyo's train network (JR & Tokyo Metro) is among the safest in the world. Trains cease operations around 0:30 AM — pre-arrange ride-hailing if staying out late.\n• **Seismic Advisory**: Standard earthquake preparedness applies.",
         recommendation: "Emergency Police: Dial 110 | Ambulance/Fire: Dial 119"
@@ -67,7 +83,7 @@ export default function AskSentinelChatbot() {
 
     if (q.includes('hi') || q.includes('hello') || q.includes('hey')) {
       return {
-        text: "Greetings traveler! You can ask me about safety ratings for specific cities, night travel precautions, local emergency hotlines, or diplomatic travel advisories.",
+        text: "Greetings traveler! I am Sentinel AI. You can ask me about safety ratings for specific cities, night travel precautions, emergency SOS protocols, or travel advisories.",
         recommendation: "Type a city name or question to begin."
       };
     }
