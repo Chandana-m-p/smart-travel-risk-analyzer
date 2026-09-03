@@ -1,6 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { ShieldCheck, ShieldAlert, AlertTriangle, ChevronRight, Sparkles, MapPin, UserCheck, Shield } from 'lucide-react';
-import { useRiskPreference } from '../context/RiskPreferenceContext';
 
 const mockSimData = {
   tokyo: {
@@ -80,17 +79,10 @@ const mockSimData = {
 };
 
 export default function RiskSimulatorWidget() {
-  const { isLowDensityLowRisk } = useRiskPreference();
-  const [selectedKey, setSelectedKey] = useState(isLowDensityLowRisk ? 'tokyo' : 'bengaluru');
+  const [selectedKey, setSelectedKey] = useState('bengaluru');
   const [profile, setProfile] = useState('solo');
   
-  useEffect(() => {
-    if (isLowDensityLowRisk) {
-      setSelectedKey('tokyo');
-    }
-  }, [isLowDensityLowRisk]);
-
-  const current = mockSimData[selectedKey] || mockSimData['tokyo'];
+  const current = mockSimData[selectedKey] || mockSimData['bengaluru'];
 
   return (
     <div className="w-full glass-card rounded-2xl border border-slate-800 p-6 md:p-8 relative overflow-hidden shadow-2xl">

@@ -60,8 +60,6 @@ export default function AdminDashboard() {
   const [analysisLogs, setAnalysisLogs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
-  const [logSearch, setLogSearch] = useState('');
-  const [filterLevel, setFilterLevel] = useState('ALL');
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   
   // Pagination State for Analysis Security Logs

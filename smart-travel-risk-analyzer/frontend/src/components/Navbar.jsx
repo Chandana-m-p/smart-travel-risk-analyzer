@@ -1,13 +1,11 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Shield, Menu, X, Compass, Zap, UserCheck, Lock, Sliders, CheckCircle2, WifiOff } from 'lucide-react';
-import { useRiskPreference } from '../context/RiskPreferenceContext';
+import { Shield, Menu, X, Compass, Zap, UserCheck, Lock, WifiOff, Navigation } from 'lucide-react';
 
 export default function Navbar() {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const isAdmin = !!localStorage.getItem('adminToken');
-  const { isLowDensityLowRisk, toggleLowDensityLowRisk } = useRiskPreference();
 
   const isActive = (path) => location.pathname === path;
 
@@ -53,6 +51,18 @@ export default function Navbar() {
           >
             <Zap className="w-3.5 h-3.5" />
             <span>Analyze Trip</span>
+          </Link>
+
+          <Link
+            to="/itinerary"
+            className={`transition-all py-1 border-b-2 flex items-center gap-1.5 ${
+              isActive('/itinerary') 
+                ? 'text-cyan-400 border-cyan-400 font-bold' 
+                : 'text-slate-400 border-transparent hover:text-slate-200'
+            }`}
+          >
+            <Navigation className="w-3.5 h-3.5" />
+            <span>Route Planner</span>
           </Link>
 
           <Link

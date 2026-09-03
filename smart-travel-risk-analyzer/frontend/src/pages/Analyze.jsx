@@ -2,13 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import axios from 'axios';
 import { Shield, Zap, Calendar, Clock, MapPin, User, ArrowRight, AlertTriangle, Sparkles, CheckCircle2 } from 'lucide-react';
-import { useRiskPreference } from '../context/RiskPreferenceContext';
 
 export default function Analyze() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const preSelectedDestId = searchParams.get('destinationId');
-  const { isLowDensityLowRisk } = useRiskPreference();
 
   const [destinations, setDestinations] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -17,20 +15,10 @@ export default function Analyze() {
   const [formData, setFormData] = useState({
     destinationId: preSelectedDestId || '',
     travelDate: new Date().toISOString().split('T')[0],
-    duration: isLowDensityLowRisk ? 3 : 7,
-    travelType: isLowDensityLowRisk ? 'leisure' : 'business',
-    travelerProfile: isLowDensityLowRisk ? 'frequent' : 'solo'
+    duration: 7,
+    travelType: 'business',
+    travelerProfile: 'solo'
   });
-
-  useEffect(() => {
-    if (isLowDensityLowRisk) {
-      setFormData(prev => ({
-        ...prev,
-        travelerProfile: 'frequent',
-        travelType: 'leisure'
-      }));
-    }
-  }, [isLowDensityLowRisk]);
 
   useEffect(() => {
     axios.get('http://localhost:8081/api/destinations')
@@ -40,11 +28,13 @@ export default function Analyze() {
           // If query param exists, select it, otherwise default to first
           const targetId = preSelectedDestId && res.data.some(d => String(d.id) === String(preSelectedDestId))
             ? preSelectedDestId
-            : res.data[0].id;
+            : String(res.data[0].id);
           setFormData(prev => ({ ...prev, destinationId: targetId }));
         }
       })
-      .catch(err => console.error("Failed to load destinations", err));
+      .catch(err => {
+        console.error('Failed to load destinations:', err);
+      });
   }, [preSelectedDestId]);
 
   const handleAnalyze = async (e) => {
@@ -76,22 +66,6 @@ export default function Analyze() {
       <div className="absolute top-0 left-1/3 w-[600px] h-[600px] bg-cyan-500/10 rounded-full blur-[160px] pointer-events-none"></div>
 
       {/* Page Header */}
-      {isLowDensityLowRisk && (
-        <div className="mb-8 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold flex items-center justify-between shadow-lg shadow-emerald-500/5">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold shrink-0">
-              <Shield className="w-4 h-4" />
-            </div>
-            <div>
-              <span className="font-bold text-white uppercase tracking-wider block">Global Preference: Low Density, Low Risk Mode Applied</span>
-              <span className="text-slate-300 text-[11px]">Analysis form defaults have been pre-configured with conservative risk margins and low-density safety weights.</span>
-            </div>
-          </div>
-          <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-[10px] font-extrabold uppercase tracking-wider">
-            ENFORCED
-          </span>
-        </div>
-      )}
 
       <div className="max-w-3xl mb-10">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-bold uppercase tracking-wider mb-3">
