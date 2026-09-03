@@ -1,13 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
-import { Search, MapPin, Compass, ArrowRight, ShieldCheck, PhoneCall, Sparkles, Filter } from 'lucide-react';
+import { Search, MapPin, Compass, ArrowRight, ShieldCheck, PhoneCall, Sparkles, Filter, Shield } from 'lucide-react';
+import { useRiskPreference } from '../context/RiskPreferenceContext';
 
 export default function Destinations() {
   const [destinations, setDestinations] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [filterLevel, setFilterLevel] = useState('ALL');
+  const { isLowDensityLowRisk } = useRiskPreference();
 
   useEffect(() => {
     axios.get('http://localhost:8081/api/destinations')
@@ -40,12 +42,18 @@ export default function Destinations() {
   };
 
   const filtered = destinations.filter(d => {
+    const score = calcScore(d.riskData);
+
+    // Global Low Density Low Risk mode enforcement
+    if (isLowDensityLowRisk && score > 45) {
+      return false;
+    }
+
     const matchesSearch = d.name.toLowerCase().includes(search.toLowerCase()) || 
                           d.country.toLowerCase().includes(search.toLowerCase());
     if (!matchesSearch) return false;
 
     if (filterLevel === 'ALL') return true;
-    const score = calcScore(d.riskData);
     if (filterLevel === 'LOW' && score <= 35) return true;
     if (filterLevel === 'MEDIUM' && score > 35 && score <= 60) return true;
     if (filterLevel === 'HIGH' && score > 60) return true;
@@ -59,6 +67,23 @@ export default function Destinations() {
       <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none"></div>
 
       {/* Page Header */}
+      {isLowDensityLowRisk && (
+        <div className="mb-6 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold flex items-center justify-between shadow-lg shadow-emerald-500/5">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold shrink-0">
+              <Shield className="w-4 h-4" />
+            </div>
+            <div>
+              <span className="font-bold text-white uppercase tracking-wider block">Global Preference Active: Low Density, Low Risk Mode</span>
+              <span className="text-slate-300 text-[11px]">Displaying verified low-risk destinations and low-density travel environments worldwide.</span>
+            </div>
+          </div>
+          <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-[10px] font-extrabold uppercase tracking-wider">
+            FILTER ACTIVE
+          </span>
+        </div>
+      )}
+
       <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-6 mb-12 border-b border-slate-800 pb-8">
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-bold uppercase tracking-wider mb-3">

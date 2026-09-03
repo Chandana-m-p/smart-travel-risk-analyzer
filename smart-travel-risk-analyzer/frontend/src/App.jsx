@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { RiskPreferenceProvider } from './context/RiskPreferenceContext';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import Analyze from './pages/Analyze';
@@ -12,27 +13,29 @@ import NotFound from './pages/NotFound';
 
 function App() {
   return (
-    <Router>
-      <div className="bg-[#070A11] font-body-md text-on-surface min-h-screen flex flex-col">
-        <Navbar />
-        <main className="flex-1 w-full pt-16">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/analyze" element={<Analyze />} />
-            <Route path="/analysis/:id" element={<RiskResult />} />
-            <Route path="/destinations" element={<Destinations />} />
-            <Route path="/destinations/:id" element={<DestinationDetails />} />
-            
-            {/* Admin Routes */}
-            <Route path="/admin/login" element={<AdminLogin />} />
-            <Route path="/admin" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
-            <Route path="/admin/dashboard" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
-            
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </main>
-      </div>
-    </Router>
+    <RiskPreferenceProvider>
+      <Router>
+        <div className="bg-[#070A11] font-body-md text-on-surface min-h-screen flex flex-col">
+          <Navbar />
+          <main className="flex-1 w-full pt-16">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/analyze" element={<Analyze />} />
+              <Route path="/analysis/:id" element={<RiskResult />} />
+              <Route path="/destinations" element={<Destinations />} />
+              <Route path="/destinations/:id" element={<DestinationDetails />} />
+              
+              {/* Admin Routes */}
+              <Route path="/admin/login" element={<AdminLogin />} />
+              <Route path="/admin" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
+              <Route path="/admin/dashboard" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
+              
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </main>
+        </div>
+      </Router>
+    </RiskPreferenceProvider>
   );
 }
 

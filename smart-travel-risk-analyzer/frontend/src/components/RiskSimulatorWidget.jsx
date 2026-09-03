@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ShieldCheck, ShieldAlert, AlertTriangle, ChevronRight, Sparkles, MapPin, UserCheck, Shield } from 'lucide-react';
+import { useRiskPreference } from '../context/RiskPreferenceContext';
 
 const mockSimData = {
   tokyo: {
@@ -45,19 +46,18 @@ const mockSimData = {
     overallScore: 46,
     riskLevel: 'MEDIUM',
     levelColor: 'text-amber-400 border-amber-500/40 bg-amber-500/10',
-    scores: { security: 68, crime: 54, weather: 31, health: 43, transport: 59, political: 27 },
+    scores: { security: 68, crime: 54, weather: 35, health: 43, transport: 59, political: 27 },
     recommendations: [
-      'Use verified ride-hailing services for urban transport.',
-      'Keep personal belongings secure in crowded IT tech hubs and markets.',
-      'Weather is mild year-round; exercise standard health precautions.'
+      'Exercise increased caution in crowded commercial corridors.',
+      'Localized monsoon waterlogging alerts active during heavy rainfall.'
     ]
   },
   paris: {
     name: 'Paris',
     country: 'France',
-    overallScore: 43,
-    riskLevel: 'MEDIUM',
-    levelColor: 'text-amber-400 border-amber-500/40 bg-amber-500/10',
+    overallScore: 42,
+    riskLevel: 'LOW',
+    levelColor: 'text-cyan-400 border-cyan-500/40 bg-cyan-500/10',
     scores: { security: 45, crime: 50, weather: 35, health: 25, transport: 40, political: 65 },
     recommendations: [
       'Remain alert for pickpocketing in tourist hotspots and metro lines.',
@@ -80,10 +80,17 @@ const mockSimData = {
 };
 
 export default function RiskSimulatorWidget() {
-  const [selectedKey, setSelectedKey] = useState('bengaluru');
+  const { isLowDensityLowRisk } = useRiskPreference();
+  const [selectedKey, setSelectedKey] = useState(isLowDensityLowRisk ? 'tokyo' : 'bengaluru');
   const [profile, setProfile] = useState('solo');
   
-  const current = mockSimData[selectedKey] || mockSimData['bengaluru'];
+  useEffect(() => {
+    if (isLowDensityLowRisk) {
+      setSelectedKey('tokyo');
+    }
+  }, [isLowDensityLowRisk]);
+
+  const current = mockSimData[selectedKey] || mockSimData['tokyo'];
 
   return (
     <div className="w-full glass-card rounded-2xl border border-slate-800 p-6 md:p-8 relative overflow-hidden shadow-2xl">

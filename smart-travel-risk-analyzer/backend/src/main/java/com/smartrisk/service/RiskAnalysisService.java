@@ -10,6 +10,8 @@ import com.smartrisk.entity.TravelAnalysis;
 import com.smartrisk.repository.DestinationRepository;
 import com.smartrisk.repository.TravelAnalysisRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -79,6 +81,11 @@ public class RiskAnalysisService {
         ExternalIntelligenceData liveIntel = externalIntelligenceService.fetchLiveIntelligence(dest);
         RiskData rd = dest.getRiskData();
         return buildResultDTO(analysis, dest, rd, liveIntel, rd.getSecurityScore(), rd.getWeatherScore());
+    }
+
+    @Transactional(readOnly = true)
+    public Page<TravelAnalysis> getPaginatedHistory(Pageable pageable) {
+        return travelAnalysisRepository.findAllByOrderByCreatedAtDesc(pageable);
     }
 
     private String determineRiskLevel(int score) {

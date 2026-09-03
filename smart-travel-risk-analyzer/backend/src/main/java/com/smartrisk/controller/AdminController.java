@@ -6,6 +6,9 @@ import com.smartrisk.repository.AdminRepository;
 import com.smartrisk.repository.DestinationRepository;
 import com.smartrisk.repository.TravelAnalysisRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
@@ -113,9 +116,8 @@ public class AdminController {
         }
         return ResponseEntity.notFound().build();
     }
-    
     @GetMapping("/analyses")
-    public ResponseEntity<?> getAnalyses() {
-        return ResponseEntity.ok(travelAnalysisRepository.findAll());
+    public ResponseEntity<?> getAnalyses(@PageableDefault(size = 10, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
+        return ResponseEntity.ok(travelAnalysisRepository.findAll(pageable));
     }
 }

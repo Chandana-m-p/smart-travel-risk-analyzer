@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Shield, Menu, X, Compass, Zap, UserCheck, Lock } from 'lucide-react';
+import { Shield, Menu, X, Compass, Zap, UserCheck, Lock, Sliders, CheckCircle2 } from 'lucide-react';
+import { useRiskPreference } from '../context/RiskPreferenceContext';
 
 export default function Navbar() {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const isAdmin = !!localStorage.getItem('adminToken');
+  const { isLowDensityLowRisk, toggleLowDensityLowRisk } = useRiskPreference();
 
   const isActive = (path) => location.pathname === path;
 
@@ -66,8 +68,26 @@ export default function Navbar() {
           </Link>
         </nav>
 
-        {/* Desktop Right CTA / Admin Button */}
+        {/* Desktop Right CTA / Preference Switch & Admin Button */}
         <div className="hidden md:flex items-center gap-3">
+          
+          {/* Global Low Density Low Risk Toggle Switch */}
+          <button
+            onClick={toggleLowDensityLowRisk}
+            title="Toggle global Low Density & Low Risk mode across all pages"
+            className={`px-3 py-1.5 rounded-xl border text-xs font-bold transition-all flex items-center gap-2 ${
+              isLowDensityLowRisk 
+                ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/40 shadow-lg shadow-emerald-500/10' 
+                : 'bg-slate-900/90 text-slate-400 border-slate-800 hover:text-slate-200 hover:border-slate-700'
+            }`}
+          >
+            <Shield className={`w-3.5 h-3.5 ${isLowDensityLowRisk ? 'text-emerald-400' : 'text-slate-500'}`} />
+            <span>Low Density, Low Risk</span>
+            <div className={`w-7 h-4 rounded-full p-0.5 transition-colors relative flex items-center ${isLowDensityLowRisk ? 'bg-emerald-500' : 'bg-slate-700'}`}>
+              <div className={`w-3 h-3 rounded-full bg-white transition-transform ${isLowDensityLowRisk ? 'translate-x-3' : 'translate-x-0'}`} />
+            </div>
+          </button>
+
           {isAdmin ? (
             <Link
               to="/admin"

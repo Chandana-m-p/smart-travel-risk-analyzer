@@ -5,7 +5,15 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "travel_analyses")
+@Table(
+    name = "travel_analyses",
+    indexes = {
+        @Index(name = "idx_travel_analysis_dest_id", columnList = "destination_id"),
+        @Index(name = "idx_travel_analysis_created_at", columnList = "createdAt"),
+        @Index(name = "idx_travel_analysis_risk_level", columnList = "riskLevel"),
+        @Index(name = "idx_travel_analysis_composite", columnList = "destination_id, createdAt")
+    }
+)
 public class TravelAnalysis {
 
     @Id
