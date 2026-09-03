@@ -1,14 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
-import { Search, MapPin, Compass, ArrowRight, ShieldCheck, PhoneCall, Sparkles, Filter, Shield } from 'lucide-react';
+import { Search, MapPin, Compass, ArrowRight, ShieldCheck, PhoneCall, Sparkles, Filter, Shield, Bell } from 'lucide-react';
 import { useRiskPreference } from '../context/RiskPreferenceContext';
+import ThreatAlertSubscriptionModal from '../components/ThreatAlertSubscriptionModal';
 
 export default function Destinations() {
   const [destinations, setDestinations] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [filterLevel, setFilterLevel] = useState('ALL');
+  const [subscribingDest, setSubscribingDest] = useState(null);
   const { isLowDensityLowRisk } = useRiskPreference();
 
   useEffect(() => {
@@ -147,7 +149,16 @@ export default function Destinations() {
                         <span className="text-xs text-slate-400 font-semibold">{d.country}</span>
                       </div>
                     </div>
-                    {getLevelBadge(score)}
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => setSubscribingDest(d.name)}
+                        className="p-1.5 rounded-lg bg-slate-900 hover:bg-cyan-500/20 border border-slate-800 hover:border-cyan-500/30 text-slate-400 hover:text-cyan-400 transition-all"
+                        title={`Subscribe to real-time risk alerts for ${d.name}`}
+                      >
+                        <Bell className="w-3.5 h-3.5" />
+                      </button>
+                      {getLevelBadge(score)}
+                    </div>
                   </div>
 
                   <p className="text-xs text-slate-400 line-clamp-3 mb-6 leading-relaxed">
@@ -200,6 +211,12 @@ export default function Destinations() {
         </div>
       )}
 
+      {subscribingDest && (
+        <ThreatAlertSubscriptionModal
+          destinationName={subscribingDest}
+          onClose={() => setSubscribingDest(null)}
+        />
+      )}
     </div>
   );
 }

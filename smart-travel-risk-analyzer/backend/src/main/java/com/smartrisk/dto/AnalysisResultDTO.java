@@ -36,7 +36,17 @@ public class AnalysisResultDTO {
     private String diplomaticWarning;
     private List<String> activeDisasterAlerts;
 
+    // Dynamic Weighting Metadata
+    private String weightProfileApplied;
+    private String weightBreakdown;
+
     // Getters and Setters
+    public String getWeightProfileApplied() { return weightProfileApplied; }
+    public void setWeightProfileApplied(String weightProfileApplied) { this.weightProfileApplied = weightProfileApplied; }
+
+    public String getWeightBreakdown() { return weightBreakdown; }
+    public void setWeightBreakdown(String weightBreakdown) { this.weightBreakdown = weightBreakdown; }
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     

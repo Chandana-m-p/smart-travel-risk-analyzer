@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { RiskPreferenceProvider } from './context/RiskPreferenceContext';
 import Navbar from './components/Navbar';
+import AskSentinelChatbot from './components/AskSentinelChatbot';
 import Home from './pages/Home';
 import Analyze from './pages/Analyze';
 import RiskResult from './pages/RiskResult';
@@ -15,7 +16,7 @@ function App() {
   return (
     <RiskPreferenceProvider>
       <Router>
-        <div className="bg-[#070A11] font-body-md text-on-surface min-h-screen flex flex-col">
+        <div className="bg-[#070A11] font-body-md text-on-surface min-h-screen flex flex-col relative">
           <Navbar />
           <main className="flex-1 w-full pt-16">
             <Routes>
@@ -33,6 +34,9 @@ function App() {
               <Route path="*" element={<NotFound />} />
             </Routes>
           </main>
+          
+          {/* Global Floating AI Travel Safety Concierge Widget */}
+          <AskSentinelChatbot />
         </div>
       </Router>
     </RiskPreferenceProvider>
