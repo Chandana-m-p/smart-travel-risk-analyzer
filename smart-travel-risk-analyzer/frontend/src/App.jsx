@@ -7,6 +7,7 @@ import Analyze from './pages/Analyze';
 import RiskResult from './pages/RiskResult';
 import Destinations from './pages/Destinations';
 import DestinationDetails from './pages/DestinationDetails';
+import OfflineVault from './pages/OfflineVault';
 import AdminLogin from './pages/AdminLogin';
 import AdminDashboard from './pages/AdminDashboard';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -25,6 +26,7 @@ function App() {
               <Route path="/analysis/:id" element={<RiskResult />} />
               <Route path="/destinations" element={<Destinations />} />
               <Route path="/destinations/:id" element={<DestinationDetails />} />
+              <Route path="/offline" element={<OfflineVault />} />
               
               {/* Admin Routes */}
               <Route path="/admin/login" element={<AdminLogin />} />

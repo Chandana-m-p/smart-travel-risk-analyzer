@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Shield, Menu, X, Compass, Zap, UserCheck, Lock, Sliders, CheckCircle2 } from 'lucide-react';
+import { Shield, Menu, X, Compass, Zap, UserCheck, Lock, Sliders, CheckCircle2, WifiOff } from 'lucide-react';
 import { useRiskPreference } from '../context/RiskPreferenceContext';
 
 export default function Navbar() {
