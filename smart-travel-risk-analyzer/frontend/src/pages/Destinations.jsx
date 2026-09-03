@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import axios from 'axios';
+import api from '../services/api';
 import { Search, MapPin, Compass, ArrowRight, ShieldCheck, PhoneCall, Sparkles, Filter, Shield, Bell } from 'lucide-react';
 import ThreatAlertSubscriptionModal from '../components/ThreatAlertSubscriptionModal';
 import WorldRiskMap from '../components/WorldRiskMap';
@@ -13,7 +13,7 @@ export default function Destinations() {
   const [subscribingDest, setSubscribingDest] = useState(null);
 
   useEffect(() => {
-    axios.get('http://localhost:8081/api/destinations')
+    api.get('/destinations')
       .then(res => {
         setDestinations(res.data);
         setLoading(false);

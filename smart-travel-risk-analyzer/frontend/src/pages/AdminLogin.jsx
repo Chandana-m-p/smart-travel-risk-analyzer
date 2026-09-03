@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../services/api';
 import { Shield, Lock, Mail, ArrowRight, AlertTriangle, KeyRound, Sparkles } from 'lucide-react';
 
 export default function AdminLogin() {
@@ -21,7 +21,7 @@ export default function AdminLogin() {
     setError('');
 
     try {
-      const response = await axios.post('http://localhost:8081/api/admin/login', {
+      const response = await api.post('/admin/login', {
         email,
         password
       });

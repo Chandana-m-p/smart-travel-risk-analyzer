@@ -12,10 +12,12 @@ import AdminLogin from './pages/AdminLogin';
 import AdminDashboard from './pages/AdminDashboard';
 import ProtectedRoute from './components/ProtectedRoute';
 import NotFound from './pages/NotFound';
+import ErrorBoundary from './components/ErrorBoundary';
 
 function App() {
   return (
-    <Router>
+    <ErrorBoundary>
+      <Router>
       <div className="bg-[#070A11] font-body-md text-on-surface min-h-screen flex flex-col relative">
         <Navbar />
         <main className="flex-1 w-full pt-16">
@@ -41,6 +43,7 @@ function App() {
         <AskSentinelChatbot />
       </div>
     </Router>
+    </ErrorBoundary>
   );
 }
 

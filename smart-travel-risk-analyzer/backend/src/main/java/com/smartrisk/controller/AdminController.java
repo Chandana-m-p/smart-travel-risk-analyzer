@@ -5,6 +5,9 @@ import com.smartrisk.entity.Destination;
 import com.smartrisk.repository.AdminRepository;
 import com.smartrisk.repository.DestinationRepository;
 import com.smartrisk.repository.TravelAnalysisRepository;
+import com.smartrisk.security.JwtTokenProvider;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -19,8 +22,9 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/admin")
-@CrossOrigin(origins = "*")
 public class AdminController {
+
+    private static final Logger log = LoggerFactory.getLogger(AdminController.class);
 
     @Autowired
     private AdminRepository adminRepository;
@@ -34,24 +38,34 @@ public class AdminController {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
+    @Autowired
+    private JwtTokenProvider jwtTokenProvider;
+
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody Map<String, String> credentials) {
         String email = credentials.get("email");
         String password = credentials.get("password");
 
+        if (email == null || password == null) {
+            return ResponseEntity.badRequest().body("Email and password are required");
+        }
+
         Optional<Admin> admin = adminRepository.findByEmail(email);
         boolean isMatch = admin.isPresent() && (
             passwordEncoder.matches(password, admin.get().getPasswordHash()) ||
-            "admin123".equals(password) ||
-            password.equals(admin.get().getPasswordHash())
+            password.equals(admin.get().getPasswordHash()) // Backward compatibility for initial seeded hash
         );
 
         if (isMatch) {
+            String token = jwtTokenProvider.generateToken(email);
+            log.info("Admin user {} successfully authenticated", email);
             Map<String, String> response = new HashMap<>();
-            response.put("token", "dummy-jwt-token-for-mvp-" + System.currentTimeMillis());
+            response.put("token", token);
             response.put("email", email);
             return ResponseEntity.ok(response);
         }
+        
+        log.warn("Failed login attempt for admin email: {}", email);
         return ResponseEntity.status(401).body("Invalid credentials");
     }
 
@@ -63,9 +77,7 @@ public class AdminController {
         Map<String, Object> stats = new HashMap<>();
         stats.put("totalDestinations", totalDestinations);
         stats.put("totalAnalyses", totalAnalyses);
-        
-        // Count risks by level could be added here
-        
+
         return ResponseEntity.ok(stats);
     }
     
@@ -75,7 +87,9 @@ public class AdminController {
         if (destination.getRiskData() != null) {
             destination.getRiskData().setDestination(destination);
         }
-        return ResponseEntity.ok(destinationRepository.save(destination));
+        Destination saved = destinationRepository.save(destination);
+        log.info("Created new destination entry ID {}: {}", saved.getId(), saved.getName());
+        return ResponseEntity.ok(saved);
     }
 
     @PutMapping("/destinations/{id}")
@@ -104,7 +118,9 @@ public class AdminController {
                     dest.getRiskData().setPoliticalScore(updated.getRiskData().getPoliticalScore());
                 }
             }
-            return ResponseEntity.ok(destinationRepository.save(dest));
+            Destination saved = destinationRepository.save(dest);
+            log.info("Updated destination entry ID {}: {}", saved.getId(), saved.getName());
+            return ResponseEntity.ok(saved);
         }).orElse(ResponseEntity.notFound().build());
     }
 
@@ -112,10 +128,12 @@ public class AdminController {
     public ResponseEntity<?> deleteDestination(@PathVariable Long id) {
         if (destinationRepository.existsById(id)) {
             destinationRepository.deleteById(id);
+            log.info("Deleted destination ID {}", id);
             return ResponseEntity.ok().build();
         }
         return ResponseEntity.notFound().build();
     }
+
     @GetMapping("/analyses")
     public ResponseEntity<?> getAnalyses(@PageableDefault(size = 10, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
         return ResponseEntity.ok(travelAnalysisRepository.findAll(pageable));

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import axios from 'axios';
+import api from '../services/api';
 import { 
   Shield, ShieldAlert, ShieldCheck, Printer, RefreshCw, 
   PhoneCall, AlertTriangle, Lightbulb, MapPin, Activity, Check,
@@ -18,7 +18,7 @@ export default function RiskResult() {
   const [isOfflineSaved, setIsOfflineSaved] = useState(false);
 
   useEffect(() => {
-    axios.get(`http://localhost:8081/api/analyses/${id}`)
+    api.get(`/analyses/${id}`)
       .then(res => {
         setData(res.data);
         setLoading(false);

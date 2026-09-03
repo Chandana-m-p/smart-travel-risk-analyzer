@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import axios from 'axios';
+import api from '../services/api';
 import { Shield, Zap, Calendar, Clock, MapPin, User, ArrowRight, AlertTriangle, Sparkles, CheckCircle2 } from 'lucide-react';
 
 export default function Analyze() {
@@ -21,7 +21,7 @@ export default function Analyze() {
   });
 
   useEffect(() => {
-    axios.get('http://localhost:8081/api/destinations')
+    api.get('/destinations')
       .then(res => {
         setDestinations(res.data);
         if (res.data.length > 0) {
@@ -48,7 +48,7 @@ export default function Analyze() {
     setError('');
     
     try {
-      const res = await axios.post('http://localhost:8081/api/analyze', formData);
+      const res = await api.post('/analyze', formData);
       navigate(`/analysis/${res.data.id}`);
     } catch (err) {
       console.error(err);

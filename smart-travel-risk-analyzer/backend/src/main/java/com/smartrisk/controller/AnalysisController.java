@@ -4,6 +4,7 @@ import com.smartrisk.dto.AnalysisResultDTO;
 import com.smartrisk.dto.TravelAnalysisRequest;
 import com.smartrisk.entity.TravelAnalysis;
 import com.smartrisk.service.RiskAnalysisService;
+import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -13,14 +14,13 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api")
-@CrossOrigin(origins = "*")
 public class AnalysisController {
 
     @Autowired
     private RiskAnalysisService riskAnalysisService;
 
     @PostMapping("/analyze")
-    public ResponseEntity<AnalysisResultDTO> analyzeTrip(@RequestBody TravelAnalysisRequest request) {
+    public ResponseEntity<AnalysisResultDTO> analyzeTrip(@Valid @RequestBody TravelAnalysisRequest request) {
         return ResponseEntity.ok(riskAnalysisService.analyzeTrip(request));
     }
 

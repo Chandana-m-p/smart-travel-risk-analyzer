@@ -4,7 +4,7 @@ import { MapContainer, TileLayer, Marker, Popup, CircleMarker } from 'react-leaf
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { Shield, Sparkles, MapPin, ArrowRight, Activity, Thermometer, ShieldAlert, PhoneCall } from 'lucide-react';
-import axios from 'axios';
+import api from '../services/api';
 
 // Fix Leaflet marker icon paths in Vite
 delete L.Icon.Default.prototype._getIconUrl;
@@ -30,7 +30,7 @@ export default function WorldRiskMap() {
   const [selectedDest, setSelectedDest] = useState(null);
 
   useEffect(() => {
-    axios.get('http://localhost:8081/api/destinations')
+    api.get('/destinations')
       .then(res => {
         setDestinations(res.data);
         setLoading(false);

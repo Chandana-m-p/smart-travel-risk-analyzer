@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../services/api';
 import { 
   MapPin, ArrowLeft, ArrowRight, ShieldCheck, ShieldAlert, 
   PhoneCall, Calendar, DollarSign, Languages, Info, Sparkles, Activity 
@@ -14,7 +14,7 @@ export default function DestinationDetails() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    axios.get('http://localhost:8081/api/destinations')
+    api.get('/destinations')
       .then(res => {
         const found = res.data.find(d => String(d.id) === String(id));
         if (found) {

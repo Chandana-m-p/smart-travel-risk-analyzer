@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../services/api';
 import { 
   Shield, Globe, Activity, Plus, Search, Edit3, Trash2, LogOut, 
   CheckCircle2, X, RefreshCw, AlertTriangle, Filter, Save, FileText,
@@ -116,9 +116,9 @@ export default function AdminDashboard() {
     setLoading(true);
     try {
       const [statsRes, destRes, logsRes] = await Promise.all([
-        axios.get('http://localhost:8081/api/admin/dashboard'),
-        axios.get('http://localhost:8081/api/destinations'),
-        axios.get(`http://localhost:8081/api/admin/analyses?page=${currentPage}&size=${currentSize}`).catch(() => ({ data: [] }))
+        api.get('/admin/dashboard'),
+        api.get('/destinations'),
+        api.get(`/admin/analyses?page=${currentPage}&size=${currentSize}`).catch(() => ({ data: [] }))
       ]);
       setStats(statsRes.data);
       setDestinations(destRes.data);
@@ -177,9 +177,9 @@ export default function AdminDashboard() {
     e.preventDefault();
     try {
       if (editingDest) {
-        await axios.put(`http://localhost:8081/api/admin/destinations/${editingDest.id}`, formData);
+        await api.put(`/admin/destinations/${editingDest.id}`, formData);
       } else {
-        await axios.post('http://localhost:8081/api/admin/destinations', formData);
+        await api.post('/admin/destinations', formData);
       }
       setEditingDest(null);
       setIsAddingNew(false);
@@ -191,7 +191,7 @@ export default function AdminDashboard() {
 
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`http://localhost:8081/api/admin/destinations/${id}`);
+      await api.delete(`/admin/destinations/${id}`);
       setDeletingDestId(null);
       fetchData();
     } catch (err) {

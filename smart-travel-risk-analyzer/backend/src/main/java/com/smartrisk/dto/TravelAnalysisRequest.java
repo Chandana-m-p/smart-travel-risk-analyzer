@@ -1,11 +1,21 @@
 package com.smartrisk.dto;
 
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;
 
 public class TravelAnalysisRequest {
+
+    @NotNull(message = "Destination ID is required")
     private Long destinationId;
+
+    @NotNull(message = "Travel date is required")
     private LocalDate travelDate;
+
+    @NotNull(message = "Duration is required")
+    @Min(value = 1, message = "Duration must be at least 1 day")
     private Integer duration;
+
     private String travelType;
     private String travelerProfile;
 

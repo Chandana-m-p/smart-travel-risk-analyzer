@@ -10,7 +10,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/destinations")
-@CrossOrigin(origins = "*") // Allows all origins for local dev
 public class DestinationController {
 
     @Autowired
