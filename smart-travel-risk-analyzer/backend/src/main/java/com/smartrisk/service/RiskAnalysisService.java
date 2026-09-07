@@ -1,6 +1,7 @@
 package com.smartrisk.service;
 
 import com.smartrisk.dto.AnalysisResultDTO;
+import com.smartrisk.exception.ResourceNotFoundException;
 
 import com.smartrisk.dto.ExternalIntelligenceData;
 import com.smartrisk.dto.TravelAnalysisRequest;
@@ -33,11 +34,11 @@ public class RiskAnalysisService {
     @Transactional
     public AnalysisResultDTO analyzeTrip(TravelAnalysisRequest request) {
         Destination destination = destinationRepository.findById(request.getDestinationId())
-                .orElseThrow(() -> new RuntimeException("Destination not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Destination not found with ID: " + request.getDestinationId()));
 
         RiskData riskData = destination.getRiskData();
         if (riskData == null) {
-            throw new RuntimeException("Risk data not available for this destination");
+            throw new ResourceNotFoundException("Risk data not available for destination ID: " + request.getDestinationId());
         }
 
         // Fetch Live External Intelligence (OpenWeatherMap, Diplomatic Advisories, GDACS Feeds)
@@ -141,7 +142,7 @@ public class RiskAnalysisService {
     @Transactional(readOnly = true)
     public AnalysisResultDTO getAnalysis(Long id) {
         TravelAnalysis analysis = travelAnalysisRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Analysis not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Analysis not found with ID: " + id));
         Destination dest = analysis.getDestination();
         ExternalIntelligenceData liveIntel = externalIntelligenceService.fetchLiveIntelligence(dest);
         RiskData rd = dest.getRiskData();

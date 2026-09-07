@@ -51,10 +51,7 @@ public class AdminController {
         }
 
         Optional<Admin> admin = adminRepository.findByEmail(email);
-        boolean isMatch = admin.isPresent() && (
-            passwordEncoder.matches(password, admin.get().getPasswordHash()) ||
-            password.equals(admin.get().getPasswordHash()) // Backward compatibility for initial seeded hash
-        );
+        boolean isMatch = admin.isPresent() && passwordEncoder.matches(password, admin.get().getPasswordHash());
 
         if (isMatch) {
             String token = jwtTokenProvider.generateToken(email);
