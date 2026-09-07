@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   MapPin, Navigation, Plus, Trash2, Calendar, Clock, ArrowRight, 
   ShieldCheck, ShieldAlert, AlertTriangle, Sparkles, Train, Plane, 
   Bus, Car, CheckCircle2, Activity, Layers, FileText
 } from 'lucide-react';
+import api from '../services/api';
 
-const PRESET_CITIES = [
+const DEFAULT_PRESET_CITIES = [
   { name: 'Tokyo', country: 'Japan', baseScore: 15, riskLevel: 'VERY LOW', weatherScore: 15, crimeScore: 10 },
   { name: 'Singapore', country: 'Singapore', baseScore: 18, riskLevel: 'VERY LOW', weatherScore: 20, crimeScore: 12 },
   { name: 'Dubai', country: 'UAE', baseScore: 24, riskLevel: 'LOW', weatherScore: 55, crimeScore: 15 },
@@ -15,10 +16,11 @@ const PRESET_CITIES = [
 ];
 
 export default function ItineraryPlanner() {
+  const [cities, setCities] = useState(DEFAULT_PRESET_CITIES);
   const [stops, setStops] = useState([
     { id: 1, cityName: 'Tokyo', duration: 4, transitMode: 'flight' },
-    { id: 2, cityName: 'Kyoto', duration: 3, transitMode: 'bullet_train' },
-    { id: 3, cityName: 'Seoul', duration: 4, transitMode: 'flight' }
+    { id: 2, cityName: 'Paris', duration: 3, transitMode: 'bullet_train' },
+    { id: 3, cityName: 'Dubai', duration: 4, transitMode: 'flight' }
   ]);
 
   const [startDate, setStartDate] = useState(new Date().toISOString().split('T')[0]);
@@ -26,9 +28,27 @@ export default function ItineraryPlanner() {
   const [isOptimizing, setIsOptimizing] = useState(false);
   const [optimizationApplied, setOptimizationApplied] = useState(false);
 
+  useEffect(() => {
+    api.get('/destinations')
+      .then((res) => {
+        if (res.data && res.data.length > 0) {
+          const loadedCities = res.data.map(d => ({
+            name: d.name,
+            country: d.country,
+            baseScore: d.riskData ? d.riskData.securityScore : 30,
+            riskLevel: d.riskData && d.riskData.securityScore <= 25 ? 'VERY LOW' : d.riskData && d.riskData.securityScore <= 45 ? 'LOW' : d.riskData && d.riskData.securityScore <= 65 ? 'MEDIUM' : 'HIGH',
+            weatherScore: d.riskData ? d.riskData.weatherScore : 30,
+            crimeScore: d.riskData ? d.riskData.crimeScore : 30
+          }));
+          setCities(loadedCities);
+        }
+      })
+      .catch((err) => console.warn('Failed to load destinations from API, using fallback presets', err));
+  }, []);
+
   const addStop = () => {
     if (stops.length >= 5) return;
-    const nextCity = PRESET_CITIES[stops.length % PRESET_CITIES.length].name;
+    const nextCity = cities[stops.length % cities.length].name;
     setStops(prev => [
       ...prev,
       { id: Date.now(), cityName: nextCity, duration: 3, transitMode: 'flight' }
@@ -53,7 +73,7 @@ export default function ItineraryPlanner() {
     let sumScore = 0;
 
     const stopData = stops.map(s => {
-      const preset = PRESET_CITIES.find(c => c.name.toLowerCase() === s.cityName.toLowerCase()) || {
+      const preset = cities.find(c => c.name.toLowerCase() === s.cityName.toLowerCase()) || {
         name: s.cityName, country: 'Global Node', baseScore: 35, riskLevel: 'LOW', weatherScore: 30, crimeScore: 30
       };
       totalDays += parseInt(s.duration) || 1;
@@ -122,7 +142,7 @@ export default function ItineraryPlanner() {
     const isBusUsed = stops.some(s => s.transitMode === 'overnight_bus');
     const isRoadUsed = stops.some(s => s.transitMode === 'road');
     const highRiskStops = stops.filter(s => {
-      const preset = PRESET_CITIES.find(c => c.name.toLowerCase() === s.cityName.toLowerCase());
+      const preset = cities.find(c => c.name.toLowerCase() === s.cityName.toLowerCase());
       return preset && preset.baseScore >= 50;
     });
 
@@ -183,7 +203,7 @@ export default function ItineraryPlanner() {
         if (s.transitMode === 'overnight_bus') newMode = 'bullet_train';
         if (s.transitMode === 'road') newMode = 'flight';
 
-        const preset = PRESET_CITIES.find(c => c.name.toLowerCase() === s.cityName.toLowerCase());
+        const preset = cities.find(c => c.name.toLowerCase() === s.cityName.toLowerCase());
         let newDuration = s.duration;
         if (preset && preset.baseScore >= 50 && s.duration > 2) {
           newDuration = 2;
@@ -289,7 +309,7 @@ export default function ItineraryPlanner() {
                         onChange={(e) => updateStop(stop.id, 'cityName', e.target.value)}
                         className="w-full bg-slate-900 border border-slate-800 rounded-lg p-2 text-slate-100 focus:outline-none focus:border-cyan-500 font-semibold"
                       >
-                        {PRESET_CITIES.map(c => (
+                        {cities.map(c => (
                           <option key={c.name} value={c.name}>{c.name} ({c.country})</option>
                         ))}
                       </select>

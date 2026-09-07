@@ -9,9 +9,12 @@ import com.smartrisk.security.JwtTokenProvider;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
@@ -56,14 +59,40 @@ public class AdminController {
         if (isMatch) {
             String token = jwtTokenProvider.generateToken(email);
             log.info("Admin user {} successfully authenticated", email);
+
+            ResponseCookie cookie = ResponseCookie.from("adminToken", token)
+                    .httpOnly(true)
+                    .secure(false)
+                    .path("/")
+                    .maxAge(86400)
+                    .sameSite("Lax")
+                    .build();
+
             Map<String, String> response = new HashMap<>();
             response.put("token", token);
             response.put("email", email);
-            return ResponseEntity.ok(response);
+            return ResponseEntity.ok()
+                    .header(HttpHeaders.SET_COOKIE, cookie.toString())
+                    .body(response);
         }
         
         log.warn("Failed login attempt for admin email: {}", email);
         return ResponseEntity.status(401).body("Invalid credentials");
+    }
+
+    @PostMapping("/logout")
+    public ResponseEntity<?> logout() {
+        ResponseCookie cookie = ResponseCookie.from("adminToken", "")
+                .httpOnly(true)
+                .secure(false)
+                .path("/")
+                .maxAge(0)
+                .sameSite("Lax")
+                .build();
+        log.info("Admin logout initiated; adminToken cookie cleared");
+        return ResponseEntity.ok()
+                .header(HttpHeaders.SET_COOKIE, cookie.toString())
+                .body(Map.of("message", "Logged out successfully"));
     }
 
     @GetMapping("/dashboard")
@@ -79,6 +108,7 @@ public class AdminController {
     }
     
     // CRUD for destinations
+    @CacheEvict(value = {"destinations", "destination_details"}, allEntries = true)
     @PostMapping("/destinations")
     public ResponseEntity<?> createDestination(@RequestBody Destination destination) {
         if (destination.getRiskData() != null) {
@@ -89,6 +119,7 @@ public class AdminController {
         return ResponseEntity.ok(saved);
     }
 
+    @CacheEvict(value = {"destinations", "destination_details"}, allEntries = true)
     @PutMapping("/destinations/{id}")
     public ResponseEntity<?> updateDestination(@PathVariable Long id, @RequestBody Destination updated) {
         return destinationRepository.findById(id).map(dest -> {
@@ -121,6 +152,7 @@ public class AdminController {
         }).orElse(ResponseEntity.notFound().build());
     }
 
+    @CacheEvict(value = {"destinations", "destination_details"}, allEntries = true)
     @DeleteMapping("/destinations/{id}")
     public ResponseEntity<?> deleteDestination(@PathVariable Long id) {
         if (destinationRepository.existsById(id)) {

@@ -22,12 +22,17 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import com.smartrisk.security.RateLimitingFilter;
+
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
 
     @Autowired
     private JwtAuthenticationFilter jwtAuthenticationFilter;
+
+    @Autowired
+    private RateLimitingFilter rateLimitingFilter;
 
     @Value("${app.cors.allowed-origins:http://localhost:5173,http://localhost:80,http://localhost}")
     private String allowedOrigins;
@@ -51,6 +56,7 @@ public class SecurityConfig {
                 .xssProtection(HeadersConfigurer.XXssConfig::disable)
                 .contentSecurityPolicy(csp -> csp.policyDirectives("default-src 'self'"))
             )
+            .addFilterBefore(rateLimitingFilter, UsernamePasswordAuthenticationFilter.class)
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
