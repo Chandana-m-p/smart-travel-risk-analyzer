@@ -46,6 +46,7 @@ export default function AdminLogin() {
   };
 
   const fillDemoCredentials = () => {
+    if (!import.meta.env.DEV) return;
     setEmail('admin@smartrisk.com');
     setPassword('admin123');
     setError('');
@@ -72,20 +73,22 @@ export default function AdminLogin() {
           <p className="text-xs text-slate-400 mt-1">Authorized security personnel and platform governance only.</p>
         </div>
 
-        {/* Demo Fast Fill Pill */}
-        <div className="mb-6 p-3 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between text-xs">
-          <div className="flex items-center gap-2 text-slate-300">
-            <KeyRound className="w-4 h-4 text-amber-400" />
-            <span>Demo Admin Credentials</span>
+        {/* Demo Fast Fill Pill (Development Only) */}
+        {import.meta.env.DEV && (
+          <div className="mb-6 p-3 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between text-xs">
+            <div className="flex items-center gap-2 text-slate-300">
+              <KeyRound className="w-4 h-4 text-amber-400" />
+              <span>Demo Admin Credentials</span>
+            </div>
+            <button
+              type="button"
+              onClick={fillDemoCredentials}
+              className="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 font-semibold transition-all"
+            >
+              Auto-fill
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={fillDemoCredentials}
-            className="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 font-semibold transition-all"
-          >
-            Auto-fill
-          </button>
-        </div>
+        )}
 
         {/* Error Alert */}
         {error && (

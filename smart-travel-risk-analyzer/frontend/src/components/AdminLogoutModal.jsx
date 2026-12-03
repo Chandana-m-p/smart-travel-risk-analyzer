@@ -1,17 +1,28 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { LogOut, AlertCircle, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import api from '../services/api';
 
 export default function AdminLogoutModal({ isOpen, onClose }) {
   const navigate = useNavigate();
+  const [loggingOut, setLoggingOut] = useState(false);
 
   if (!isOpen) return null;
 
-  const handleLogout = () => {
-    localStorage.removeItem('adminToken');
-    localStorage.removeItem('adminEmail');
-    onClose();
-    navigate('/admin/login');
+  const handleLogout = async () => {
+    setLoggingOut(true);
+    try {
+      await api.post('/admin/logout');
+    } catch (err) {
+      // Clear local session state even if the backend cookie is already expired/unreachable
+      console.error('Logout request failed:', err);
+    } finally {
+      localStorage.removeItem('adminToken');
+      localStorage.removeItem('adminEmail');
+      setLoggingOut(false);
+      onClose();
+      navigate('/admin/login');
+    }
   };
 
   return (
@@ -46,10 +57,11 @@ export default function AdminLogoutModal({ isOpen, onClose }) {
           </button>
           <button
             onClick={handleLogout}
-            className="px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-rose-600 to-rose-500 hover:from-rose-500 hover:to-rose-400 shadow-lg shadow-rose-500/20 transition-all flex items-center gap-2"
+            disabled={loggingOut}
+            className="px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-rose-600 to-rose-500 hover:from-rose-500 hover:to-rose-400 shadow-lg shadow-rose-500/20 transition-all flex items-center gap-2 disabled:opacity-50"
           >
             <LogOut className="w-3.5 h-3.5" />
-            <span>Confirm Sign Out</span>
+            <span>{loggingOut ? 'Signing Out...' : 'Confirm Sign Out'}</span>
           </button>
         </div>
       </div>
